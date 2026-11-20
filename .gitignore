@@ -1,0 +1,4 @@
+# Claves privadas de Firztnet: nunca al repositorio
+PRIVADO-*
+*.pem
+*.key
