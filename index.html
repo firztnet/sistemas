@@ -90,6 +90,24 @@
     .hidden { display: none !important; }
 
     /* Mover tarjetas: se arrastran dentro de su sección (ratón) o manteniendo pulsado (móvil) */
+    /* Tarjeta digital: enviar por WhatsApp, copiar el enlace o enseñar el QR sin salir de aquí */
+    .tj-acc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tj-acc [data-tj] { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; color: #fff; cursor: pointer; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); transition: background 0.2s, transform 0.2s; }
+    .tj-acc [data-tj]:hover, .tj-acc [data-tj]:focus-visible { background: rgba(255, 255, 255, 0.3); outline: none; }
+    .tj-acc [data-tj]:active { transform: scale(0.96); }
+    .tj-acc [data-tj="wa"] { background: #25d366; border-color: #25d366; }
+    .tj-acc [data-tj="wa"]:hover { background: #1fbd5a; }
+    .tj-acc svg { width: 13px; height: 13px; flex: none; }
+    .tj-velo { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 12, 20, 0.6); backdrop-filter: blur(6px); }
+    .tj-velo.on { display: flex; }
+    .tj-qr { width: min(340px, 100%); background: #fff; border-radius: 24px; padding: 24px; text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
+    .tj-qr b { font-size: 18px; color: #141a2b; }
+    .tj-qr img { width: 100%; margin: 14px 0; }
+    .tj-qr p { font-size: 13px; color: #5b6275; }
+    .tj-qr button { margin-top: 14px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: #141a2b; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tj-aviso { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 110; padding: 11px 18px; border-radius: 12px; background: #141a2b; color: #fff; font-size: 14px; font-weight: 600; transition: all 0.3s; pointer-events: none; }
+    .tj-aviso.on { opacity: 1; transform: translate(-50%, 0); }
     a.sys, a.web { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
     a.sys img, a.web img { -webkit-user-drag: none; }
     .moving { cursor: grabbing !important; }
@@ -195,10 +213,17 @@
     </a>
     <a class="web" draggable="false" href="https://firztnet.es/tarjeta/" target="_blank" rel="noopener" data-check style="--w1:#3a2a12;--w2:#120d07;--wa:#e8c27a">
       <span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="36" width="72" height="48" rx="7"/><circle cx="46" cy="56" r="8"/><path d="M34 74c3-7 8-10 12-10s9 3 12 10M66 52h18M66 62h14"/></svg></span>
-      <div><div class="name">Tarjeta digital</div><div class="tag">Roberto Bazan · contacto y QR</div><div class="addr">firztnet.es/tarjeta</div></div>
+      <div><div class="name">Tarjeta digital</div><div class="tag">Roberto Bazan · contacto y QR</div><div class="addr">firztnet.es/tarjeta</div>
+        <span class="tj-acc">
+          <span role="button" tabindex="0" data-tj="wa" title="Enviar la tarjeta por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.2Z"/></svg>WhatsApp</span>
+          <span role="button" tabindex="0" data-tj="copiar" title="Copiar el enlace">Copiar</span>
+          <span role="button" tabindex="0" data-tj="qr" title="Enseñar el código QR">QR</span>
+        </span></div>
       <span class="state" title="Comprobando…"><span class="dot"></span><span>Comprobando…</span></span>
     </a>
   </div>
+  <div class="tj-velo" id="tjVelo"><div class="tj-qr"><b>Escanea mi tarjeta</b><img src="https://firztnet.es/tarjeta/img/qr.svg" alt="Código QR de la tarjeta digital"><p>Apunta con la cámara del móvil: se abre la tarjeta para guardar el contacto.</p><button type="button" data-tj="cerrar">Cerrar</button></div></div>
+  <div class="tj-aviso" id="tjAviso"></div>
   <p class="empty hidden" id="noWeb">Ninguna web coincide con la búsqueda.</p>
 
   <footer>Solo enlaces: para entrar en cada sistema hace falta su usuario y contraseña.
@@ -313,6 +338,31 @@
     }
   };
 
+  // Tarjeta digital: sus botones no abren la tarjeta ni la arrastran
+  const TARJETA = 'https://firztnet.es/tarjeta/';
+  const tjAviso = (t) => { const el = document.getElementById('tjAviso'); el.textContent = t; el.classList.add('on'); clearTimeout(tjAviso.t); tjAviso.t = setTimeout(() => el.classList.remove('on'), 2200); };
+  const tjAccion = (tipo) => {
+    if (tipo === 'wa') {
+      const texto = `Hola, te paso mi tarjeta digital: reparación de ordenadores, páginas web y software de gestión. Guarda mi contacto aquí 👇\n${TARJETA}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+    }
+    if (tipo === 'copiar') {
+      (navigator.clipboard ? navigator.clipboard.writeText(TARJETA) : Promise.reject()).then(() => tjAviso('Enlace copiado'), () => tjAviso(TARJETA));
+    }
+    if (tipo === 'qr') document.getElementById('tjVelo').classList.add('on');
+    if (tipo === 'cerrar') document.getElementById('tjVelo').classList.remove('on');
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tj]');
+    if (b) { e.preventDefault(); e.stopPropagation(); tjAccion(b.dataset.tj); return; }
+    if (e.target.id === 'tjVelo') tjAccion('cerrar');
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    const b = e.target.closest && e.target.closest('[data-tj]');
+    if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); tjAccion(b.dataset.tj); }
+    if (e.key === 'Escape') tjAccion('cerrar');
+  }, true);
+
   let drag = null;      // { card, group, startX, startY, active, pointerId, timer }
   let justDragged = false;
   // La tarjeta sigue al puntero: se desplaza desde su hueco en la cuadrícula hasta donde esté el ratón o el dedo
@@ -354,7 +404,7 @@
   for (const g of groups) {
     g.addEventListener('pointerdown', (e) => {
       const card = e.target.closest('a.sys, a.web');
-      if (!card || e.button > 0 || q.value) return;
+      if (!card || e.button > 0 || q.value || e.target.closest('[data-tj]')) return;
       drag = { card, group: g, startX: e.clientX, startY: e.clientY, active: false, pointerId: e.pointerId, touch: e.pointerType !== 'mouse' };
       // En el móvil hay que mantener pulsado para no confundirlo con desplazar la página
       if (drag.touch) drag.timer = setTimeout(() => { if (drag && !drag.active) start(drag); }, 450);
