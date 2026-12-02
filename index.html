@@ -238,18 +238,26 @@
   document.getElementById('hello').textContent = (h >= 6 && h < 14 ? 'Buenos días' : h >= 14 && h < 21 ? 'Buenas tardes' : 'Buenas noches') + ', Carlos';
   document.getElementById('today').textContent = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-  // Comprueba si cada sistema responde (sin entrar en él): verde si contesta, rojo si no
+  // Comprueba si cada sistema y cada web responde (sin entrar): verde si contesta, rojo si no.
+  // Arriba, el resumen por separado: «7 sistemas · 4 webs funcionando»
   const systems = [...document.querySelectorAll('[data-sys]')];
+  const webs = [...document.querySelectorAll('#webs [data-check]')];
   const summary = document.getElementById('summary');
   const summaryText = document.getElementById('summaryText');
-  let checked = 0, up = 0;
+  let checked = 0;
   const updateSummary = () => {
-    if (checked < systems.length) return;
-    const down = systems.filter((c) => c.dataset.ok === 'no').map((c) => c.querySelector('.name').textContent);
+    if (checked < systems.length + webs.length) return;
+    const caidos = (lista) => lista.filter((c) => c.dataset.ok === 'no');
+    const parte = (lista, uno, varios) => {
+      const mal = caidos(lista).length;
+      const palabra = lista.length === 1 ? uno : varios;
+      return mal ? `${lista.length - mal} de ${lista.length} ${palabra}` : `${lista.length} ${palabra}`;
+    };
+    const down = [...caidos(systems), ...caidos(webs)].map((c) => c.querySelector('.name').textContent);
+    summary.classList.remove('ok', 'bad');
     summary.classList.add(down.length ? 'bad' : 'ok');
-    summaryText.textContent = down.length
-      ? `${up} de ${systems.length} funcionando · no responde: ${down.join(', ')}`
-      : `${up} de ${systems.length} sistemas funcionando`;
+    const texto = `${parte(systems, 'sistema', 'sistemas')} · ${parte(webs, 'web', 'webs')}`;
+    summaryText.textContent = down.length ? `${texto} · no responde: ${down.join(', ')}` : `${texto} funcionando`;
   };
   for (const card of document.querySelectorAll('[data-check]')) {
     const state = card.querySelector('.state');
@@ -258,7 +266,7 @@
       state.classList.add(ok ? 'ok' : 'bad');
       label.textContent = ok ? 'Funcionando' : 'No responde';
       state.title = label.textContent;
-      if (card.hasAttribute('data-sys')) { card.dataset.ok = ok ? 'si' : 'no'; checked++; if (ok) up++; updateSummary(); }
+      card.dataset.ok = ok ? 'si' : 'no'; checked++; updateSummary();
     };
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), 10000);
