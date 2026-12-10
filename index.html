@@ -229,6 +229,13 @@
         <div><div class="name">Campus · mi agenda</div><div class="tag">Agenda y cuentas de estudiantes</div></div></div>
       <div class="sys-foot"><span class="addr">campus.firztnet.es/admin</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
     </a>
+    <a class="sys" draggable="false" href="https://central.firztnet.es/?ver=punto-venta" target="_blank" rel="noopener" data-check data-sys style="--c1:#22a06b;--c2:#0b5d3b">
+      <kbd>8</kbd>
+      <span class="grip" aria-hidden="true"></span>
+      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 46h60l-6 34H36z"/><path d="M44 46c0-10 7-16 16-16s16 6 16 16"/><path d="M48 60v8M60 60v8M72 60v8"/><path d="M28 92h64"/></svg></span>
+        <div><div class="name">Punto de venta</div><div class="tag">Tiendas: alimentación, ropa y más</div></div></div>
+      <div class="sys-foot"><span class="addr">Firztnet POS</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
+    </a>
   </div>
   <p class="empty hidden" id="noSys">Ningún sistema coincide con la búsqueda.</p>
 
@@ -266,7 +273,7 @@
 
   <footer>Solo enlaces: para entrar en cada sistema hace falta su usuario y contraseña.
     <span class="hint">Puedes cambiar el orden: arrastra una tarjeta (en el móvil, mantenla pulsada y muévela). Se guarda en este navegador.</span><span class="keys"><br>
-    Atajos: <kbd>1</kbd>–<kbd>7</kbd> abre un sistema · <kbd>/</kbd> busca · <kbd>Intro</kbd> abre el primero que encuentre</span>
+    Atajos: <kbd>1</kbd>–<kbd>8</kbd> abre un sistema · <kbd>/</kbd> busca · <kbd>Intro</kbd> abre el primero que encuentre</span>
     <br><button type="button" class="reset hidden" id="resetOrder">↺ Volver al orden original</button></footer>
 </main>
 <script>
@@ -328,7 +335,7 @@
     if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); q.blur(); }
   });
 
-  // Atajos de teclado: 1–7 abre un sistema, / va al buscador
+  // Atajos de teclado: 1–8 abre un sistema, / va al buscador
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target === q) return;
     if (e.key === '/') { e.preventDefault(); q.focus(); return; }
