@@ -57,6 +57,7 @@
     .addr { min-width: 0; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     a.sys .addr { font-size: 12px; }
     a.sys kbd { position: absolute; top: 18px; right: 16px; }
+    a.sys kbd:empty { display: none; }
     .state { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #b8bfcf; flex: none; }
     .state.ok { color: var(--ok); } .state.ok .dot { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
@@ -250,6 +251,13 @@
         <div><div class="name">Finanzas</div><div class="tag">Cuentas, facturas e impuestos</div></div></div>
       <div class="sys-foot"><span class="addr">finanzas.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
     </a>
+    <a class="sys" draggable="false" href="https://parking.firztnet.es/superadmin/" target="_blank" rel="noopener" data-check data-sys style="--c1:#facc15;--c2:#ca8a04">
+      <kbd></kbd>
+      <span class="grip" aria-hidden="true"></span>
+      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="26" width="60" height="68" rx="12"/><path d="M50 80V42h14a11 11 0 0 1 0 22H50"/></svg></span>
+        <div><div class="name">Parking</div><div class="tag">Parkings y lavado de coches</div></div></div>
+      <div class="sys-foot"><span class="addr">parking.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
+    </a>
   </div>
   <p class="empty hidden" id="noSys">Ningún sistema coincide con la búsqueda.</p>
 
@@ -298,7 +306,7 @@
   document.getElementById('today').textContent = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   // Comprueba si cada sistema y cada web responde (sin entrar): verde si contesta, rojo si no.
-  // Arriba, el resumen por separado: «7 sistemas · 4 webs funcionando»
+  // Arriba, el resumen por separado: «11 sistemas · 4 webs funcionando»
   const systems = [...document.querySelectorAll('[data-sys]')];
   const webs = [...document.querySelectorAll('#webs [data-check]')];
   const summary = document.getElementById('summary');
@@ -364,7 +372,7 @@
   const groups = [document.getElementById('systems'), document.getElementById('webs')];
   const original = groups.map((g) => [...g.children].map((a) => a.href));
   const load = () => { try { return JSON.parse((localStorage.getItem(KEY) || '{}').replaceAll('https://reparaciones.firztnet.es/', 'https://central.firztnet.es/')) || {}; } catch { return {}; } };
-  const renumber = () => document.querySelectorAll('#systems a.sys').forEach((a, i) => { a.querySelector('kbd').textContent = i === 9 ? 0 : i + 1; });
+  const renumber = () => document.querySelectorAll('#systems a.sys').forEach((a, i) => { a.querySelector('kbd').textContent = i === 9 ? 0 : i < 9 ? i + 1 : ''; });
   const isOriginal = () => groups.every((g, i) => [...g.children].every((a, j) => a.href === original[i][j]));
   const resetBtn = document.getElementById('resetOrder');
   const save = () => {
