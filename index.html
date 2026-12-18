@@ -4,515 +4,607 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f3f4f8">
+  <meta name="theme-color" content="#f3f1ec" id="themeColor">
   <title>Mis sistemas · Firztnet</title>
   <link rel="icon" type="image/svg+xml" href="logo-firztnet.svg">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <style>
-    :root { color-scheme: light; --bg: #f3f4f8; --ink: #141a2b; --muted: #6b7489; --line: #e3e6ee; --card: #fff; --ok: #1f9d63; --bad: #d64545; }
+    :root { color-scheme: light; --bg: #f3f1ec; --papel: #fbfaf7; --tinta: #16181d; --mu: #6b6e78; --line: #e3e0d8; --line2: #d4d0c5; --ac: #ff5a1f; --ok: #11a36a; --av: #e8a100; --ko: #e5484d;
+      --sombra: 0 1px 0 rgba(0,0,0,.04), 0 12px 32px -18px rgba(30,25,10,.28); }
+    [data-tema="oscuro"] { color-scheme: dark; --bg: #0e0f12; --papel: #16181d; --tinta: #ecebe6; --mu: #8d909a; --line: #262931; --line2: #323642; --sombra: 0 1px 0 rgba(255,255,255,.03), 0 16px 40px -20px #000; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { min-height: 100vh; background: radial-gradient(900px circle at 0% 0%, #e9e4f7 0, transparent 45%), radial-gradient(800px circle at 100% 100%, #dcebf0 0, transparent 45%), var(--bg); }
-    main { max-width: 1120px; margin: 0 auto; padding: 36px 16px 48px; }
-
-    /* Cabecera: saludo, fecha, resumen y buscador */
-    header { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; margin-bottom: 30px; }
-    .hello { display: flex; align-items: center; gap: 16px; flex: 1 1 320px; }
-    .hello img { width: 54px; height: 54px; border-radius: 16px; box-shadow: 0 8px 20px rgba(20, 26, 43, 0.18); }
-    h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
-    .date { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
-    .date::first-letter { text-transform: uppercase; }
-    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .summary { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-    .summary .dot { background: var(--muted); }
-    .summary.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, var(--line)); }
-    .summary.ok .dot { background: var(--ok); }
-    .summary.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); background: #fff5f5; }
-    .summary.bad .dot { background: var(--bad); }
-    .search { position: relative; }
-    .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-    .search input { width: 230px; height: 42px; padding: 0 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; }
-    .search input:focus { outline: none; border-color: #9aa3bb; box-shadow: 0 0 0 4px rgba(120, 130, 160, 0.15); }
-    .search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); }
-    kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px; background: #f7f8fb; color: var(--muted); font: 600 12px/1 ui-monospace, Consolas, monospace; }
-
-    h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 30px 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    h2 small { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12px; }
-
-    /* Sistemas: tarjetas grandes, cada una con su color */
-    .systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
-    .systems .sys-top > div, a.web > div { min-width: 0; }
-    a.sys { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 22px 20px 18px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; overflow: hidden; box-shadow: 0 1px 2px rgba(20, 26, 43, 0.04); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
-    a.sys::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
-    a.sys:hover, a.sys:focus-visible { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c1) 45%, var(--line)); box-shadow: 0 18px 40px color-mix(in srgb, var(--c1) 26%, transparent); outline: none; }
-    .sys-top { display: flex; align-items: center; gap: 14px; padding-right: 26px; }
-    .av { display: grid; place-items: center; width: 60px; height: 60px; flex: none; border-radius: 18px; background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--mark, #fff); box-shadow: 0 8px 18px color-mix(in srgb, var(--c1) 35%, transparent); }
-    .av svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-    .av svg .f { fill: currentColor; stroke: none; }
-    .name { font-weight: 700; font-size: 17px; }
-    .tag { margin-top: 2px; color: var(--muted); font-size: 13px; }
-    .sys-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
-    .addr { min-width: 0; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    a.sys .addr { font-size: 12px; }
-    a.sys kbd { position: absolute; top: 18px; right: 16px; }
-    a.sys kbd:empty { display: none; }
-    .state { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #b8bfcf; flex: none; }
-    .state.ok { color: var(--ok); } .state.ok .dot { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
-    .state.bad { color: var(--bad); } .state.bad .dot { background: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 20%, transparent); }
-
-    /* Webs: fila de tarjetas pequeñas y sencillas */
-    .webs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-    /* Efecto espejo: cristal transparente con su color, reflejo en diagonal y borde de luz arriba */
-    a.web { position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; overflow: hidden; color: #fff; text-decoration: none;
-      background: radial-gradient(260px circle at 0% 0%, color-mix(in srgb, var(--wa) 45%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--w1) 60%, transparent), color-mix(in srgb, var(--w2) 72%, transparent));
-      -webkit-backdrop-filter: blur(14px) saturate(2) brightness(1.08); backdrop-filter: blur(14px) saturate(2) brightness(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.45); border-bottom-color: color-mix(in srgb, var(--wa) 45%, transparent);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -10px 24px color-mix(in srgb, var(--wa) 14%, transparent), 0 8px 22px color-mix(in srgb, var(--w2) 28%, transparent);
-      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
-    a.web::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 38%, transparent 38.5%, transparent 70%, rgba(255, 255, 255, 0.08) 100%); transition: transform 0.5s; }
-    a.web::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.28), transparent); transform: skewX(-18deg); transition: left 0.7s ease; }
-    a.web:hover::before, a.web:focus-visible::before { left: 130%; }
-    a.web:hover, a.web:focus-visible { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -10px 24px color-mix(in srgb, var(--wa) 22%, transparent), 0 16px 34px color-mix(in srgb, var(--wa) 38%, transparent); outline: none; }
-    a.web .name, a.web .tag { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
-    a.web .addr { filter: brightness(1.25); }
-    a.web .av { width: 42px; height: 42px; border-radius: 12px; background: color-mix(in srgb, var(--wa) 16%, transparent); border: 1px solid color-mix(in srgb, var(--wa) 40%, transparent); color: var(--wa); box-shadow: none; }
-    a.web .av svg { width: 30px; height: 30px; stroke-width: 7; filter: drop-shadow(0 0 6px var(--wa)) brightness(1.2); }
-    a.web .av { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
-    a.web .name { font-size: 15px; color: #fff; }
-    a.web .tag { color: color-mix(in srgb, #fff 72%, transparent); font-size: 12.5px; }
-    a.web .addr { margin-top: 1px; font-size: 11.5px; color: var(--wa); }
-    a.web .state { margin-left: auto; }
-    a.web .state span:last-child { display: none; }
-    a.web .state.ok .dot { background: #4ade80; }
-
+    html, body { margin: 0; }
+    body { font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--tinta); background: var(--bg); min-height: 100vh; -webkit-text-size-adjust: 100%; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background-image: radial-gradient(var(--line2) 1px, transparent 1.2px); background-size: 22px 22px; opacity: .7; pointer-events: none; }
+    .mono { font-family: "Cascadia Mono", ui-monospace, Consolas, monospace; }
+    button { font: inherit; color: inherit; }
     .hidden { display: none !important; }
+    .app { display: grid; grid-template-columns: 84px 1fr; min-height: 100vh; }
 
-    /* Mover tarjetas: se arrastran dentro de su sección (ratón) o manteniendo pulsado (móvil) */
-    /* Tarjeta digital: enviar por WhatsApp, copiar el enlace o enseñar el QR sin salir de aquí */
+    /* Raíl (abajo en el móvil) */
+    .rail { position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--line); background: var(--papel); display: flex; flex-direction: column; align-items: center; padding: 18px 0; gap: 8px; z-index: 30; }
+    .rail .logo { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 8px 20px -8px rgba(0,0,0,.4); }
+    .rail a, .rail button { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: var(--mu); position: relative; border: 0; background: none; cursor: pointer; text-decoration: none; }
+    .rail a:hover, .rail button:hover, .rail a.on { background: var(--bg); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--line); }
+    .rail svg { width: 22px; height: 22px; }
+    .rail b { position: absolute; top: 5px; right: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--ac); color: #fff; font-size: 10px; display: grid; place-items: center; }
+    .rail .abajo { margin-top: auto; }
+    .rail small { display: none; }
+    main { padding: 22px 28px 48px; max-width: 1560px; width: 100%; min-width: 0; }
+
+    /* Cabecera */
+    .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .top h1 { font-size: 26px; letter-spacing: -.025em; margin: 0; }
+    .top h1 span { color: var(--mu); font-weight: 500; }
+    .estado-global { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mu); }
+    .estado-global i { width: 8px; height: 8px; border-radius: 50%; background: var(--mu); }
+    .estado-global.ok i { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent); }
+    .estado-global.ko i { background: var(--ko); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ko) 18%, transparent); }
+    .estado-global.ko { color: var(--ko); font-weight: 600; }
+    .ask { margin-left: auto; display: flex; align-items: center; gap: 10px; width: min(560px, 100%); height: 48px; padding: 0 6px 0 16px; border-radius: 999px; background: var(--papel); border: 1px solid var(--line2); box-shadow: var(--sombra); }
+    .ask input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: var(--tinta); }
+    .ask input::placeholder { color: var(--mu); }
+    .ask button { height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--tinta); color: var(--bg); font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .ask kbd { margin-right: 2px; }
+    kbd { font: 700 10.5px "Cascadia Mono", ui-monospace, Consolas, monospace; padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line2); background: var(--papel); color: var(--tinta); }
+
+    /* Respuesta de la mesa */
+    .respuesta { margin-top: 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 18px; border-radius: 18px; background: var(--tinta); color: var(--bg); }
+    [data-tema="oscuro"] .respuesta { background: #1f2128; color: var(--tinta); }
+    .respuesta .yo { width: 38px; height: 38px; border-radius: 11px; background: var(--ac); display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 18px; }
+    .respuesta p { margin: 0; font-size: 14.5px; }
+    .respuesta p b { color: #ffb38a; }
+    .respuesta p q { opacity: .7; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .chips button { font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.22); background: none; color: inherit; cursor: pointer; white-space: nowrap; }
+    [data-tema="oscuro"] .chips button { border-color: var(--line2); }
+    .chips button:hover { background: rgba(255,255,255,.1); }
+
+    /* Rejilla principal */
+    .main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
+    .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .caja { background: var(--papel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--sombra); min-width: 0; }
+    .caja-cab { display: flex; align-items: center; gap: 10px; padding: 15px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .caja-cab h2 { font-size: 15px; letter-spacing: -.01em; margin: 0; }
+    .caja-cab small { color: var(--mu); }
+    .caja-cab .der { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .prog { width: 120px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .prog i { display: block; height: 100%; background: var(--ok); transition: width .4s; }
+    .btn { height: 34px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line2); background: var(--papel); font-weight: 700; font-size: 12.5px; color: var(--tinta); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+    .btn:hover { border-color: var(--tinta); }
+    .btn.neg { background: var(--tinta); color: var(--bg); border-color: var(--tinta); }
+    .btn.peq { height: 30px; padding: 0 10px; font-size: 12px; }
+
+    /* Bandeja */
+    .grupo { padding: 12px 18px 4px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mu); display: flex; justify-content: space-between; }
+    .item { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; margin: 3px 10px; padding: 11px 10px; border-radius: 14px; cursor: pointer; }
+    .item:hover { background: var(--bg); }
+    .item.sel { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+    .item .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+    .item .ico svg { width: 19px; height: 19px; }
+    .item b { font-size: 14px; display: block; overflow-wrap: anywhere; }
+    .item .por { font-size: 12px; color: var(--mu); }
+    .item .por i { font-style: normal; color: var(--tinta); font-weight: 600; }
+    .item .der { display: flex; align-items: center; gap: 8px; }
+    .item .acc { display: none; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .item.sel .acc { display: flex; }
+    .punt { font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 8px; background: color-mix(in srgb, var(--pc) 14%, transparent); color: var(--pc); }
+    .min { font-size: 11.5px; color: var(--mu); }
+    .vacio { padding: 26px 18px; text-align: center; color: var(--mu); }
+    .vacio b { display: block; font-size: 17px; color: var(--tinta); margin-bottom: 4px; }
+    .pie-bandeja { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mu); align-items: center; }
+    .atajos { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    /* Formulario de pendiente */
+    .form { display: none; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--bg); gap: 10px; grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; align-items: end; }
+    .form.on { display: grid; }
+    .form label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--mu); min-width: 0; }
+    .form input, .form select { height: 38px; border-radius: 10px; border: 1px solid var(--line2); background: var(--papel); color: var(--tinta); font: inherit; font-size: 14px; padding: 0 10px; min-width: 0; width: 100%; }
+
+    /* Pulso y cambios */
+    .pulso { padding: 12px 18px 16px; display: grid; gap: 7px; }
+    .pfila { display: grid; grid-template-columns: 120px 1fr 64px; gap: 10px; align-items: center; font-size: 12.5px; }
+    .pfila span:first-child { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pbar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .pbar i { display: block; height: 100%; border-radius: 99px; background: var(--pc); width: 0; transition: width .6s cubic-bezier(.2,.7,.3,1); }
+    .pfila .mono { text-align: right; color: var(--mu); font-size: 12px; }
+    .hallazgos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 18px; }
+    .hall { padding: 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 12.5px; }
+    .hall b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .hall small { color: var(--mu); }
+    .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px 18px; }
+    .cifras div { padding: 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); min-width: 0; }
+    .cifras small { font-size: 11.5px; color: var(--mu); font-weight: 600; }
+    .cifras b { display: block; font-size: 22px; letter-spacing: -.02em; }
+    .cifras em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--mu); }
+    .racha { display: flex; gap: 5px; padding: 0 18px 16px; }
+    .racha i { flex: 1; height: 26px; border-radius: 6px; background: var(--line); display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; color: var(--mu); }
+    .racha i.si { background: var(--ok); color: #fff; }
+    .racha i.hoy { box-shadow: inset 0 0 0 2px var(--tinta); }
+
+    /* Sistemas: todas las tarjetas iguales (Central también) */
+    .cab2 { display: flex; align-items: baseline; gap: 12px; margin: 28px 0 12px; flex-wrap: wrap; }
+    .cab2 h2 { font-size: 19px; letter-spacing: -.02em; margin: 0; }
+    .cab2 small { color: var(--mu); }
+    .seg { display: flex; padding: 3px; border-radius: 12px; background: var(--papel); border: 1px solid var(--line); margin-left: auto; }
+    .seg button { border: 0; background: none; font-weight: 600; font-size: 12px; color: var(--mu); padding: 7px 11px; border-radius: 9px; cursor: pointer; }
+    .seg button.on { background: var(--tinta); color: var(--bg); }
+    .sistemas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .s { background: var(--papel); border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden; transition: transform .2s, border-color .2s; min-width: 0; }
+    .s:hover { transform: translateY(-2px); border-color: var(--line2); }
+    .s::after { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+    .s .cab { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; min-width: 0; }
+    .s .ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); flex: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+    .s .ico svg { width: 23px; height: 23px; }
+    .s .cab div { min-width: 0; }
+    .s .cab b { font-size: 15.5px; display: block; letter-spacing: -.01em; }
+    .s .cab small { font-size: 12px; color: var(--mu); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .s .tecla { margin-left: auto; flex: none; }
+    .uptime { display: flex; gap: 2px; height: 22px; }
+    .uptime i { flex: 1; border-radius: 2px; background: var(--line); }
+    .uptime i.ok { background: var(--ok); opacity: .85; }
+    .uptime i.m { background: var(--av); }
+    .uptime i.x { background: var(--ko); }
+    .fila-up { display: flex; justify-content: space-between; font-size: 11px; color: var(--mu); margin-top: -6px; gap: 8px; }
+    .nums { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .nums div { padding: 8px 10px; min-width: 0; }
+    .nums div + div { border-left: 1px solid var(--line); }
+    .nums small { display: block; font-size: 10.5px; color: var(--mu); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nums b { font-size: 14.5px; white-space: nowrap; }
+    .aviso { font-size: 12px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--ec) 12%, transparent); display: flex; gap: 8px; align-items: center; min-height: 34px; }
+    .aviso i { width: 7px; height: 7px; border-radius: 50%; background: var(--ec); flex: none; }
+    .aviso span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .s .pie { display: flex; gap: 6px; margin-top: auto; }
+    .s .pie .btn { flex: 1; }
+
+    /* Webs */
+    .webs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .w { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 20px; background: var(--papel); border: 1px solid var(--line); box-shadow: var(--sombra); color: inherit; text-decoration: none; position: relative; min-width: 0; }
+    .w .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--w1), var(--w2)); color: var(--wa); flex: none; }
+    .w .ico svg { width: 22px; height: 22px; }
+    .w b { display: block; font-size: 14.5px; }
+    .w small { display: block; font-size: 12px; color: var(--mu); }
+    .w .dir { font-size: 12px; color: var(--mu); font-family: "Cascadia Mono", ui-monospace, Consolas, monospace; }
+    .w .est { position: absolute; top: 16px; right: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--line2); }
+    .w .est.ok { background: var(--ok); }
+    .w .est.ko { background: var(--ko); }
+    .w > div { min-width: 0; }
     .tj-acc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tj-acc [data-tj] { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; color: #fff; cursor: pointer; white-space: nowrap;
-      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); transition: background 0.2s, transform 0.2s; }
-    .tj-acc [data-tj]:hover, .tj-acc [data-tj]:focus-visible { background: rgba(255, 255, 255, 0.3); outline: none; }
-    .tj-acc [data-tj]:active { transform: scale(0.96); }
-    .tj-acc [data-tj="wa"] { background: #25d366; border-color: #25d366; }
-    .tj-acc [data-tj="wa"]:hover { background: #1fbd5a; }
-    .tj-acc svg { width: 13px; height: 13px; flex: none; }
-    .tj-velo { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(10, 12, 20, 0.6); backdrop-filter: blur(6px); }
+    .tj-acc [data-tj] { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; border: 1px solid var(--line2); background: var(--papel); }
+    .tj-acc [data-tj="wa"] { background: #25d366; border-color: #25d366; color: #fff; }
+    .tj-acc svg { width: 13px; height: 13px; }
+    .tj-velo { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(10,12,20,.6); backdrop-filter: blur(6px); }
     .tj-velo.on { display: flex; }
-    .tj-qr { width: min(340px, 100%); background: #fff; border-radius: 24px; padding: 24px; text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
-    .tj-qr b { font-size: 18px; color: #141a2b; }
+    .tj-qr { width: min(340px, 100%); background: #fff; color: #141a2b; border-radius: 24px; padding: 24px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    .tj-qr b { font-size: 18px; }
     .tj-qr img { width: 100%; margin: 14px 0; }
-    .tj-qr p { font-size: 13px; color: #5b6275; }
-    .tj-qr button { margin-top: 14px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: #141a2b; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .tj-aviso { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 110; padding: 11px 18px; border-radius: 12px; background: #141a2b; color: #fff; font-size: 14px; font-weight: 600; transition: all 0.3s; pointer-events: none; }
-    .tj-aviso.on { opacity: 1; transform: translate(-50%, 0); }
-    a.sys, a.web { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
-    a.sys img, a.web img { -webkit-user-drag: none; }
-    .moving { cursor: grabbing !important; }
-    .moving a.sys, .moving a.web { cursor: grabbing; }
-    .systems, .webs { position: relative; }
-    a.dragging { z-index: 20; opacity: 0.95; pointer-events: none; box-shadow: 0 28px 60px rgba(20, 26, 43, 0.3) !important; transition: none !important; will-change: transform; }
-    .systems.drop-zone, .webs.drop-zone { outline: 2px dashed #c3c9d8; outline-offset: 8px; border-radius: 22px; }
-    .grip { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); width: 28px; height: 4px; border-radius: 4px; background: #d6dae4; opacity: 0; transition: opacity 0.15s; }
-    a.sys:hover .grip { opacity: 1; }
-    .reset { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
-    .reset:hover { color: var(--ink); border-color: #9aa3bb; }
-    .hint { display: block; }
-    .empty { color: var(--muted); font-size: 14px; padding: 8px 2px; }
-    footer { margin-top: 38px; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.9; }
-    /* En el móvil no hay teclado: fuera los números y los atajos */
-    /* ---------- Tarjeta de Firztnet Central: el centro de todos los sistemas ---------- */
-    @property --central-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    a.sys.central { isolation: isolate; border-color: transparent; color: #fff;
-      background: radial-gradient(120% 130% at 0% 0%, #2b1f63 0%, #16123d 48%, #0b1b2e 100%);
-      box-shadow: 0 14px 34px -14px rgba(91, 33, 182, 0.55); }
-    a.sys.central::before { inset: 0; height: auto; padding: 1.5px; border-radius: inherit; z-index: 2; pointer-events: none;
-      background: conic-gradient(from var(--central-ang), #f97316, #ec4899, #8b5cf6, #38bdf8, #14b8a6, #facc15, #f97316);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-      animation: centralBorde 6s linear infinite; }
-    .central-luz { position: absolute; inset: -40%; z-index: -1; pointer-events: none; opacity: 0.55; filter: blur(30px);
-      background: radial-gradient(circle at 30% 35%, rgba(236, 72, 153, 0.55), transparent 32%), radial-gradient(circle at 70% 60%, rgba(20, 184, 166, 0.45), transparent 30%), radial-gradient(circle at 55% 20%, rgba(139, 92, 246, 0.6), transparent 30%);
-      animation: centralLuz 14s ease-in-out infinite alternate; }
-    a.sys.central .av { position: relative; overflow: visible; color: #fff;
-      background: linear-gradient(140deg, #f97316, #ec4899 38%, #8b5cf6 68%, #14b8a6);
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 10px 26px -6px rgba(139, 92, 246, 0.8); }
-    a.sys.central .av b { font-size: 28px; font-weight: 800; text-shadow: 0 2px 10px rgba(30, 27, 75, 0.45); }
-    a.sys.central .av::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid rgba(196, 181, 253, 0.7); animation: centralPulso 2.8s ease-out infinite; }
-    .central-orbita { position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.18); animation: centralGira 9s linear infinite; }
-    .central-orbita i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; }
-    .central-orbita i:nth-child(1) { left: 50%; top: 0; background: #f6b04a; box-shadow: 0 0 8px #f6b04a; }
-    .central-orbita i:nth-child(2) { left: 100%; top: 50%; background: #e07aa9; box-shadow: 0 0 8px #e07aa9; }
-    .central-orbita i:nth-child(3) { left: 50%; top: 100%; background: #60a5fa; box-shadow: 0 0 8px #60a5fa; }
-    .central-orbita i:nth-child(4) { left: 0; top: 50%; background: #2dd4bf; box-shadow: 0 0 8px #2dd4bf; }
-    a.sys.central .name { color: #fff; background: linear-gradient(90deg, #fff 30%, #c4b5fd 60%, #7dd3fc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    a.sys.central .tag { color: rgba(255, 255, 255, 0.66); }
-    a.sys.central .sys-foot { border-top-color: rgba(255, 255, 255, 0.12); }
-    a.sys.central .addr { color: rgba(255, 255, 255, 0.6); }
-    a.sys.central .state { color: rgba(255, 255, 255, 0.7); }
-    a.sys.central .state.ok { color: #4ade80; } a.sys.central .state.ok .dot { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22), 0 0 10px #4ade80; }
-    a.sys.central kbd { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8); }
-    a.sys.central:hover, a.sys.central:focus-visible { border-color: transparent; box-shadow: 0 22px 46px -14px rgba(139, 92, 246, 0.7); }
-    a.sys.central:hover .central-orbita { animation-duration: 3s; }
-    @keyframes centralBorde { to { --central-ang: 360deg; } }
-    @keyframes centralGira { to { transform: rotate(360deg); } }
-    @keyframes centralPulso { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.45); opacity: 0; } }
-    @keyframes centralLuz { to { transform: translate(12%, 8%) rotate(25deg); } }
-    @media (prefers-reduced-motion: reduce) { a.sys.central::before, .central-luz, .central-orbita, a.sys.central .av::after { animation: none; } }
-    @media (hover: none) and (pointer: coarse) { a.sys kbd, .search kbd, h2 small, .keys { display: none; } }
-    @media (max-width: 560px) { .tools, .search, .search input { width: 100%; } .summary { flex: 1; justify-content: center; } h1 { font-size: 22px; } }
+    .tj-qr p { font-size: 13px; color: #5b6275; margin: 0; }
+    .tj-qr button { margin-top: 14px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: #141a2b; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .aviso-flot { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; z-index: 110; padding: 11px 18px; border-radius: 12px; background: var(--tinta); color: var(--bg); font-size: 14px; font-weight: 600; transition: all .3s; pointer-events: none; }
+    .aviso-flot.on { opacity: 1; transform: translate(-50%, 0); }
+    footer { margin-top: 34px; color: var(--mu); font-size: 12px; text-align: center; line-height: 1.9; }
+
+    /* Tablet */
+    @media (max-width: 1280px) { .sistemas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .webs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1100px) { .main { grid-template-columns: 1fr; } .respuesta { grid-template-columns: auto 1fr; } .chips { grid-column: 1 / -1; justify-content: flex-start; } .form { grid-template-columns: 1fr 1fr 1fr; } .form label:first-child { grid-column: 1 / -1; } }
+    @media (max-width: 900px) { .sistemas { grid-template-columns: repeat(2, minmax(0, 1fr)); } main { padding: 18px 18px 40px; } .ask { margin-left: 0; width: 100%; } }
+    /* Móvil: el raíl pasa abajo */
+    @media (max-width: 760px) {
+      .app { grid-template-columns: 1fr; }
+      .rail { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; flex-direction: row; justify-content: space-around; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-right: 0; border-top: 1px solid var(--line); gap: 0; }
+      .rail .logo, .rail .abajo { display: none; }
+      .rail a, .rail button { width: auto; flex: 1; height: 54px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; }
+      .rail small { display: block; font-size: 10.5px; font-weight: 600; }
+      .rail b { right: calc(50% - 22px); }
+      main { padding: 14px 14px calc(96px + env(safe-area-inset-bottom)); }
+      .top h1 { font-size: 22px; }
+      .top .estado-global { width: 100%; order: 3; }
+      .respuesta { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
+      .respuesta .yo { display: none; }
+      .chips { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 2px; }
+      .item { grid-template-columns: 34px minmax(0, 1fr); margin: 3px 6px; }
+      .item .der { grid-column: 2; justify-content: flex-start; }
+      .hallazgos, .cifras { grid-template-columns: 1fr; }
+      .pfila { grid-template-columns: 96px 1fr 56px; }
+      .form { grid-template-columns: 1fr 1fr; }
+      .sistemas, .webs { grid-template-columns: 1fr; }
+      .seg { margin-left: 0; }
+      .atajos-tecla, .tecla, .ask kbd { display: none !important; }
+    }
+    @media (hover: none) and (pointer: coarse) { .tecla, .ask kbd, .atajos-tecla { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="hello">
-      <img src="logo-firztnet-animado.svg" alt="">
-      <div><h1 id="hello">Hola, Carlos</h1><p class="date" id="today"></p></div>
+<div class="app">
+  <nav class="rail" aria-label="Secciones">
+    <img class="logo" src="logo-firztnet-animado.svg" alt="Firztnet">
+    <a href="#arriba" class="on" title="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z"/></svg><small>Inicio</small></a>
+    <a href="#bandeja-caja" title="Bandeja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/></svg><b id="railN">0</b><small>Bandeja</small></a>
+    <a href="#sistemas-cab" title="Sistemas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><small>Sistemas</small></a>
+    <a href="#webs-cab" title="Webs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><small>Webs</small></a>
+    <button type="button" id="tema" title="Cambiar a modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><small>Tema</small></button>
+  </nav>
+
+  <main id="arriba">
+    <div class="top">
+      <h1><span id="hola">Hola</span>, Carlos <span id="hoy"></span></h1>
+      <span class="estado-global" id="estado"><i></i><span id="estadoT">Comprobando los sistemas…</span></span>
+      <form class="ask" id="ask" autocomplete="off"><span aria-hidden="true">✦</span><input id="q" type="search" placeholder="Pregunta o busca: «¿qué hago hoy?», «abre parking»…" aria-label="Pregunta o busca"><kbd>/</kbd><button type="submit">Preguntar</button></form>
     </div>
-    <div class="tools">
-      <div class="summary" id="summary" role="status"><span class="dot"></span><span id="summaryText">Comprobando los sistemas…</span></div>
-      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar un sistema…" aria-label="Buscar un sistema" autocomplete="off"><kbd>/</kbd></label>
+
+    <div class="respuesta" role="status" aria-live="polite">
+      <span class="yo">✦</span>
+      <p id="resp">Preparando tu día…</p>
+      <div class="chips"><button type="button" data-pregunta="¿Qué hago hoy?">¿Qué hago hoy?</button><button type="button" data-pregunta="¿Qué ha cambiado?">¿Qué ha cambiado?</button><button type="button" data-pregunta="¿Va todo bien?">¿Va todo bien?</button><button type="button" data-pregunta="¿Qué es lo más rápido?">Lo más rápido</button></div>
     </div>
-  </header>
 
-  <h2>Sistemas de gestión <small>· pulsa su número para abrirlo</small></h2>
-  <div class="systems" id="systems">
-    <a class="sys" draggable="false" href="https://hosteleria.firztnet.es/" target="_blank" rel="noopener" data-check data-sys style="--c1:#d49a3c;--c2:#a24f22">
-      <kbd>1</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="f" d="M38 52h36v12a18 18 0 0 1-36 0z"/><path d="M74 56a8 8 0 0 1 0 16"/><path d="M38 90h36"/><path d="M48 44c-3-4-3-9 0-13M62 44c-3-4-3-9 0-13"/></svg></span>
-        <div><div class="name">Hostelería</div><div class="tag">Bares y restaurantes</div></div></div>
-      <div class="sys-foot"><span class="addr">hosteleria.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://peluquerias.firztnet.es/" target="_blank" rel="noopener" data-check data-sys style="--c1:#c05a8a;--c2:#7a3f93">
-      <kbd>2</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M52 70 76 30M68 70 44 30"/><circle cx="46" cy="80" r="10"/><circle cx="74" cy="80" r="10"/></svg></span>
-        <div><div class="name">Peluquerías</div><div class="tag">Salones de belleza</div></div></div>
-      <div class="sys-foot"><span class="addr">peluquerias.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://talleres.firztnet.es/" target="_blank" rel="noopener" data-check data-sys style="--c1:#3b82f6;--c2:#c2410c">
-      <kbd>3</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 76V64l11-19a8 8 0 0 1 7-4h36a8 8 0 0 1 7 4l11 19v12a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z"/><path d="M34 62h52"/><circle cx="42" cy="80" r="8"/><circle cx="78" cy="80" r="8"/></svg></span>
-        <div><div class="name">Talleres</div><div class="tag">Talleres mecánicos</div></div></div>
-      <div class="sys-foot"><span class="addr">talleres.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://reformas.firztnet.es/" target="_blank" rel="noopener" data-check data-sys style="--c1:#26507a;--c2:#0b1020;--mark:#e2c27f">
-      <kbd>4</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 60 60 34 90 60"/><path d="M38 54v34h44V54"/><rect class="f" x="53" y="66" width="14" height="22"/></svg></span>
-        <div><div class="name">Reformas</div><div class="tag">Obras, fichaje y presupuestos</div></div></div>
-      <div class="sys-foot"><span class="addr">reformas.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://logistica.firztnet.es/" target="_blank" rel="noopener" data-check data-sys style="--c1:#3b82f6;--c2:#1e40af">
-      <kbd>5</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 40h46v38H24zM70 54h16l12 14v10H70"/><circle class="f" cx="40" cy="84" r="8"/><circle class="f" cx="82" cy="84" r="8"/></svg></span>
-        <div><div class="name">Logística</div><div class="tag">Rutas y repartos</div></div></div>
-      <div class="sys-foot"><span class="addr">logistica.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys central" draggable="false" href="https://central.firztnet.es/" target="_blank" rel="noopener" data-check data-sys style="--c1:#8b5cf6;--c2:#ec4899">
-      <kbd>6</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <span class="central-luz" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><span class="central-orbita" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>F</b></span>
-        <div><div class="name">Central</div><div class="tag">El centro de todos tus sistemas</div></div></div>
-      <div class="sys-foot"><span class="addr">central.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://admin.reciclar.firztnet.es/plataforma/" target="_blank" rel="noopener" data-check data-sys style="--c1:#e3853f;--c2:#3a3f44">
-      <kbd>7</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 48 54 32a7 7 0 0 1 12 0l9 14M83 64l7 13a7 7 0 0 1-6 10H67M50 87H36a7 7 0 0 1-6-10l7-13"/><path d="M75 46l3-10M75 46l-10-2M67 87l7-7M67 87l7 7M37 64l-10 3M37 64l3 10"/></svg></span>
-        <div><div class="name">Reciclaje</div><div class="tag">Chatarrerías y desguaces</div></div></div>
-      <div class="sys-foot"><span class="addr">admin.reciclar.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://campus.firztnet.es/admin" target="_blank" rel="noopener" data-check data-sys style="--c1:#2a9184;--c2:#0d4a5a">
-      <kbd>8</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="f" d="M20 52 60 36l40 16-40 16z"/><path d="M38 60v16c12 9 32 9 44 0V60"/><path d="M96 56v20"/></svg></span>
-        <div><div class="name">Campus · mi agenda</div><div class="tag">Agenda y cuentas de estudiantes</div></div></div>
-      <div class="sys-foot"><span class="addr">campus.firztnet.es/admin</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://central.firztnet.es/?ver=punto-venta" target="_blank" rel="noopener" data-check data-sys style="--c1:#22a06b;--c2:#0b5d3b">
-      <kbd>9</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 46h60l-6 34H36z"/><path d="M44 46c0-10 7-16 16-16s16 6 16 16"/><path d="M48 60v8M60 60v8M72 60v8"/><path d="M28 92h64"/></svg></span>
-        <div><div class="name">Punto de venta</div><div class="tag">Tiendas: alimentación, ropa y más</div></div></div>
-      <div class="sys-foot"><span class="addr">Firztnet POS</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://finanzas.firztnet.es/admin/" target="_blank" rel="noopener" data-check data-sys style="--c1:#34d399;--c2:#0e7490">
-      <kbd>0</kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M28 42h58a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V42z"/><path d="M28 42l44-12 6 12"/><path d="M92 58H76a8 8 0 0 0 0 16h16"/><circle class="f" cx="77" cy="66" r="3"/></svg></span>
-        <div><div class="name">Finanzas</div><div class="tag">Cuentas, facturas e impuestos</div></div></div>
-      <div class="sys-foot"><span class="addr">finanzas.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-    <a class="sys" draggable="false" href="https://parking.firztnet.es/superadmin/" target="_blank" rel="noopener" data-check data-sys style="--c1:#facc15;--c2:#ca8a04">
-      <kbd></kbd>
-      <span class="grip" aria-hidden="true"></span>
-      <div class="sys-top"><span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="30" y="26" width="60" height="68" rx="12"/><path d="M50 80V42h14a11 11 0 0 1 0 22H50"/></svg></span>
-        <div><div class="name">Parking</div><div class="tag">Parkings y lavado de coches</div></div></div>
-      <div class="sys-foot"><span class="addr">parking.firztnet.es</span><span class="state"><span class="dot"></span><span>Comprobando…</span></span></div>
-    </a>
-  </div>
-  <p class="empty hidden" id="noSys">Ningún sistema coincide con la búsqueda.</p>
+    <div class="main">
+      <section class="caja" id="bandeja-caja">
+        <div class="caja-cab"><h2>Bandeja de hoy</h2><small id="bandejaSub"></small>
+          <div class="der"><small class="mono" id="hechasT"></small><div class="prog"><i id="prog"></i></div><button class="btn peq neg" type="button" id="nuevo">+ Pendiente</button></div></div>
+        <form class="form" id="form">
+          <label>Qué hay que hacer<input name="titulo" required maxlength="120" placeholder="Ej.: llamar al bar por los alérgenos"></label>
+          <label>Sistema<select name="sistema" id="fSis"></select></label>
+          <label>Para cuándo<input name="vence" type="date" required></label>
+          <label>Importancia<select name="impacto"><option value="5">Muy alta</option><option value="4">Alta</option><option value="3" selected>Normal</option><option value="2">Baja</option><option value="1">Cuando pueda</option></select></label>
+          <label>Minutos<input name="minutos" type="number" min="1" max="600" value="15"></label>
+          <div style="display:flex;gap:6px"><button class="btn neg" type="submit">Añadir</button><button class="btn" type="button" id="cancelar">✕</button></div>
+        </form>
+        <div id="bandeja"></div>
+        <div class="pie-bandeja"><span class="atajos atajos-tecla"><kbd>J</kbd><kbd>K</kbd> moverse <kbd>↵</kbd> abrir <kbd>H</kbd> hecho <kbd>M</kbd> mañana <kbd>N</kbd> nuevo</span><span>Bandeja a cero = día ganado</span></div>
+      </section>
+      <div class="col">
+        <section class="caja">
+          <div class="caja-cab"><h2>Pulso ahora</h2><small>lo que tarda cada sistema en responder</small><div class="der"><button class="btn peq" type="button" id="recomprobar">↻ Comprobar</button></div></div>
+          <div class="pulso" id="pulso"></div>
+          <div class="hallazgos" id="hallazgos"></div>
+        </section>
+        <section class="caja">
+          <div class="caja-cab"><h2>Tu semana</h2><small>bandeja y sistemas</small></div>
+          <div class="cifras">
+            <div><small>Hechas hoy</small><b id="cHoy">0</b><em id="cHoyE"></em></div>
+            <div><small>Hechas esta semana</small><b id="cSem">0</b><em id="cSemE"></em></div>
+            <div><small>Disponibilidad 30 días</small><b id="cUp">—</b><em id="cUpE"></em></div>
+          </div>
+          <div class="racha" id="racha"></div>
+        </section>
+      </div>
+    </div>
 
-  <h2>Webs</h2>
-  <div class="webs" id="webs">
-    <a class="web" draggable="false" href="https://firztnet.es/" target="_blank" rel="noopener" data-check style="--w1:#0d1730;--w2:#070b14;--wa:#34e0a1">
-      <span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="28" y="34" width="64" height="42" rx="5"/><path d="M46 90h28M60 76v14"/></svg></span>
-      <div><div class="name">Firztnet · reparaciones</div><div class="tag">Soporte técnico en Madrid</div><div class="addr">firztnet.es</div></div>
-      <span class="state" title="Comprobando…"><span class="dot"></span><span>Comprobando…</span></span>
-    </a>
-    <a class="web" draggable="false" href="https://webs.firztnet.es/" target="_blank" rel="noopener" data-check style="--w1:#2c1f47;--w2:#140e21;--wa:#b48cff">
-      <span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="30"/><path d="M30 60h60M60 30c-12 14-12 46 0 60M60 30c12 14 12 46 0 60"/></svg></span>
-      <div><div class="name">Firztweb</div><div class="tag">Webs y apps a medida</div><div class="addr">webs.firztnet.es</div></div>
-      <span class="state" title="Comprobando…"><span class="dot"></span><span>Comprobando…</span></span>
-    </a>
-    <a class="web" draggable="false" href="https://techcompara.es/" target="_blank" rel="noopener" data-check style="--w1:#0f5f66;--w2:#0a3236;--wa:#ffa23a">
-      <span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 88V68M52 88V48M70 88V58M88 88V34" stroke-width="10"/></svg></span>
-      <div><div class="name">TechCompara</div><div class="tag">Comparativas de informática</div><div class="addr">techcompara.es</div></div>
-      <span class="state" title="Comprobando…"><span class="dot"></span><span>Comprobando…</span></span>
-    </a>
-    <a class="web" draggable="false" href="https://firztnet.es/tarjeta/" target="_blank" rel="noopener" data-check style="--w1:#3a2a12;--w2:#120d07;--wa:#e8c27a">
-      <span class="av"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="24" y="36" width="72" height="48" rx="7"/><circle cx="46" cy="56" r="8"/><path d="M34 74c3-7 8-10 12-10s9 3 12 10M66 52h18M66 62h14"/></svg></span>
-      <div><div class="name">Tarjeta digital</div><div class="tag">Roberto Bazan · contacto y QR</div><div class="addr">firztnet.es/tarjeta</div>
-        <span class="tj-acc">
-          <span role="button" tabindex="0" data-tj="wa" title="Enviar la tarjeta por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.2Z"/></svg>WhatsApp</span>
-          <span role="button" tabindex="0" data-tj="copiar" title="Copiar el enlace">Copiar</span>
-          <span role="button" tabindex="0" data-tj="qr" title="Enseñar el código QR">QR</span>
-        </span></div>
-      <span class="state" title="Comprobando…"><span class="dot"></span><span>Comprobando…</span></span>
-    </a>
-  </div>
-  <div class="tj-velo" id="tjVelo"><div class="tj-qr"><b>Escanea mi tarjeta</b><img src="https://firztnet.es/tarjeta/img/qr.svg" alt="Código QR de la tarjeta digital"><p>Apunta con la cámara del móvil: se abre la tarjeta para guardar el contacto.</p><button type="button" data-tj="cerrar">Cerrar</button></div></div>
-  <div class="tj-aviso" id="tjAviso"></div>
-  <p class="empty hidden" id="noWeb">Ninguna web coincide con la búsqueda.</p>
+    <div class="cab2" id="sistemas-cab"><h2>Sistemas</h2><small>Disponibilidad de 30 días, respuesta y lo que tienen pendiente.</small>
+      <div class="seg" id="orden"><button type="button" data-o="atencion">Lo que pide atención</button><button type="button" data-o="fijo">Orden fijo</button></div></div>
+    <section class="sistemas" id="sistemas"></section>
+    <p class="vacio hidden" id="noSis">Ningún sistema coincide con la búsqueda.</p>
 
-  <footer>Solo enlaces: para entrar en cada sistema hace falta su usuario y contraseña.
-    <span class="hint">Puedes cambiar el orden: arrastra una tarjeta (en el móvil, mantenla pulsada y muévela). Se guarda en este navegador.</span><span class="keys"><br>
-    Atajos: <kbd>1</kbd>–<kbd>9</kbd> y <kbd>0</kbd> abren un sistema · <kbd>/</kbd> busca · <kbd>Intro</kbd> abre el primero que encuentre</span>
-    <br><button type="button" class="reset hidden" id="resetOrder">↺ Volver al orden original</button></footer>
-</main>
+    <div class="cab2" id="webs-cab"><h2>Webs</h2><small>Tus páginas públicas.</small></div>
+    <section class="webs" id="webs"></section>
+
+    <footer>Solo enlaces: para entrar en cada sistema hace falta su usuario y contraseña.<br>
+      Tus pendientes y el historial de disponibilidad se guardan en este navegador.<span class="atajos-tecla"><br>Atajos: <kbd>1</kbd>–<kbd>9</kbd> y <kbd>0</kbd> abren un sistema · <kbd>/</kbd> pregunta o busca</span></footer>
+  </main>
+</div>
+<div class="tj-velo" id="tjVelo"><div class="tj-qr"><b>Escanea mi tarjeta</b><img src="https://firztnet.es/tarjeta/img/qr.svg" alt="Código QR de la tarjeta digital"><p>Apunta con la cámara del móvil: se abre la tarjeta para guardar el contacto.</p><button type="button" data-tj="cerrar">Cerrar</button></div></div>
+<div class="aviso-flot" id="avisoFlot"></div>
+
 <script>
-  // Saludo según la hora y la fecha de hoy
-  const now = new Date();
-  const h = now.getHours();
-  document.getElementById('hello').textContent = (h >= 6 && h < 14 ? 'Buenos días' : h >= 14 && h < 21 ? 'Buenas tardes' : 'Buenas noches') + ', Carlos';
-  document.getElementById('today').textContent = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const guardado = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const avisar = (t) => { const el = $('#avisoFlot'); el.textContent = t; el.classList.add('on'); clearTimeout(avisar.t); avisar.t = setTimeout(() => el.classList.remove('on'), 2200); };
+  const dia = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const masDias = (n, d = new Date()) => { const x = new Date(d); x.setDate(x.getDate() + n); return dia(x); };
+  const difDias = (a, b = dia()) => Math.round((new Date(a + 'T12:00') - new Date(b + 'T12:00')) / 864e5);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Comprueba si cada sistema y cada web responde (sin entrar): verde si contesta, rojo si no.
-  // Arriba, el resumen por separado: «11 sistemas · 4 webs funcionando»
-  const systems = [...document.querySelectorAll('[data-sys]')];
-  const webs = [...document.querySelectorAll('#webs [data-check]')];
-  const summary = document.getElementById('summary');
-  const summaryText = document.getElementById('summaryText');
-  let checked = 0;
-  const updateSummary = () => {
-    if (checked < systems.length + webs.length) return;
-    const caidos = (lista) => lista.filter((c) => c.dataset.ok === 'no');
-    const parte = (lista, uno, varios) => {
-      const mal = caidos(lista).length;
-      const palabra = lista.length === 1 ? uno : varios;
-      return mal ? `${lista.length - mal} de ${lista.length} ${palabra}` : `${lista.length} ${palabra}`;
-    };
-    const down = [...caidos(systems), ...caidos(webs)].map((c) => c.querySelector('.name').textContent);
-    summary.classList.remove('ok', 'bad');
-    summary.classList.add(down.length ? 'bad' : 'ok');
-    const texto = `${parte(systems, 'sistema', 'sistemas')} · ${parte(webs, 'web', 'webs')}`;
-    summaryText.textContent = down.length ? `${texto} · no responde: ${down.join(', ')}` : `${texto} funcionando`;
+  /* ---------- Tema ---------- */
+  const aplicarTema = (t) => { document.documentElement.dataset.tema = t; $('#themeColor').content = t === 'oscuro' ? '#0e0f12' : '#f3f1ec'; $('#tema').title = t === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'; };
+  aplicarTema(guardado('mesa-tema', matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'));
+  $('#tema').onclick = () => { const t = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'; aplicarTema(t); guardar('mesa-tema', t); };
+
+  /* ---------- Saludo ---------- */
+  const ahora = new Date(), h = ahora.getHours();
+  $('#hola').textContent = h >= 6 && h < 14 ? 'Buenos días' : h >= 14 && h < 21 ? 'Buenas tardes' : 'Buenas noches';
+  $('#hoy').textContent = '· ' + ahora.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  /* ---------- Sistemas y webs ---------- */
+  const I = {
+    hosteleria: '<path d="M38 50h38v18a19 19 0 0 1-38 0z"/><path d="M76 54h6a8 8 0 0 1 0 16h-6"/><path d="M46 30c0 6 6 6 6 12M58 30c0 6 6 6 6 12"/>',
+    peluquerias: '<circle cx="42" cy="82" r="10"/><circle cx="78" cy="82" r="10"/><path d="m48 74 38-48M72 74 34 26"/>',
+    talleres: '<path d="M24 76V64l11-19a8 8 0 0 1 7-4h36a8 8 0 0 1 7 4l11 19v12a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z"/><circle cx="42" cy="80" r="8"/><circle cx="78" cy="80" r="8"/>',
+    reformas: '<path d="M30 60 60 34 90 60"/><path d="M38 54v34h44V54"/><path d="M53 88V66h14v22"/>',
+    logistica: '<path d="M24 40h46v38H24zM70 54h16l12 14v10H70"/><circle cx="40" cy="84" r="8"/><circle cx="82" cy="84" r="8"/>',
+    central: '<path d="M60 20 92 38v44L60 100 28 82V38z"/><circle cx="60" cy="60" r="12"/>',
+    reciclaje: '<path d="M44 48 54 32a7 7 0 0 1 12 0l9 14M83 64l7 13a7 7 0 0 1-6 10H67M50 87H36a7 7 0 0 1-6-10l7-13"/>',
+    campus: '<path d="M20 52 60 36l40 16-40 16z"/><path d="M38 60v16c12 9 32 9 44 0V60"/>',
+    pos: '<path d="M30 46h60l-6 34H36z"/><path d="M44 46c0-10 7-16 16-16s16 6 16 16"/><path d="M28 92h64"/>',
+    finanzas: '<path d="M28 42h58a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z"/><path d="M92 58H76a8 8 0 0 0 0 16h16"/>',
+    parking: '<rect x="30" y="26" width="60" height="68" rx="12"/><path d="M50 80V42h14a11 11 0 0 1 0 22H50"/>',
+    web: '<rect x="28" y="34" width="64" height="42" rx="5"/><path d="M46 90h28M60 76v14"/>',
+    globo: '<circle cx="60" cy="60" r="30"/><path d="M30 60h60M60 30c-12 14-12 46 0 60M60 30c12 14 12 46 0 60"/>',
+    barras: '<path d="M34 88V68M52 88V48M70 88V58M88 88V34"/>',
+    tarjeta: '<rect x="24" y="36" width="72" height="48" rx="7"/><circle cx="46" cy="56" r="8"/><path d="M34 74c3-7 8-10 12-10s9 3 12 10M66 52h18M66 62h14"/>',
   };
-  for (const card of document.querySelectorAll('[data-check]')) {
-    const state = card.querySelector('.state');
-    const label = state.querySelector('span:last-child');
-    const done = (ok) => {
-      state.classList.add(ok ? 'ok' : 'bad');
-      label.textContent = ok ? 'Funcionando' : 'No responde';
-      state.title = label.textContent;
-      card.dataset.ok = ok ? 'si' : 'no'; checked++; updateSummary();
-    };
-    const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 10000);
-    fetch(card.href, { mode: 'no-cors', cache: 'no-store', signal: stop.signal })
-      .then(() => done(true), () => done(false))
-      .finally(() => clearTimeout(timer));
-  }
+  const icono = (id) => `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[id]}</svg>`;
+  const SISTEMAS = [
+    { id: 'hosteleria', nombre: 'Hostelería', tag: 'Bares y restaurantes', url: 'https://hosteleria.firztnet.es/', c1: '#e0a24a', c2: '#a24f22' },
+    { id: 'peluquerias', nombre: 'Peluquerías', tag: 'Salones de belleza', url: 'https://peluquerias.firztnet.es/', c1: '#d0679a', c2: '#7a3f93' },
+    { id: 'talleres', nombre: 'Talleres', tag: 'Talleres mecánicos', url: 'https://talleres.firztnet.es/', c1: '#3b82f6', c2: '#c2410c' },
+    { id: 'reformas', nombre: 'Reformas', tag: 'Obras, fichaje y presupuestos', url: 'https://reformas.firztnet.es/', c1: '#3a6ea5', c2: '#0b1020' },
+    { id: 'logistica', nombre: 'Logística', tag: 'Rutas y repartos', url: 'https://logistica.firztnet.es/', c1: '#38bdf8', c2: '#1e40af' },
+    { id: 'central', nombre: 'Central', tag: 'El centro de todos tus sistemas', url: 'https://central.firztnet.es/', c1: '#8b5cf6', c2: '#ec4899' },
+    { id: 'reciclaje', nombre: 'Reciclaje', tag: 'Chatarrerías y desguaces', url: 'https://admin.reciclar.firztnet.es/plataforma/', c1: '#e3853f', c2: '#3a3f44' },
+    { id: 'campus', nombre: 'Campus · mi agenda', tag: 'Agenda y cuentas de estudiantes', url: 'https://campus.firztnet.es/admin', c1: '#2dd4bf', c2: '#0d4a5a' },
+    { id: 'pos', nombre: 'Punto de venta', tag: 'Tiendas: alimentación, ropa y más', url: 'https://central.firztnet.es/?ver=punto-venta', c1: '#22c55e', c2: '#0b5d3b' },
+    { id: 'finanzas', nombre: 'Finanzas', tag: 'Cuentas, facturas e impuestos', url: 'https://finanzas.firztnet.es/admin/', c1: '#34d399', c2: '#0e7490' },
+    { id: 'parking', nombre: 'Parking', tag: 'Parkings y lavado de coches', url: 'https://parking.firztnet.es/superadmin/', c1: '#facc15', c2: '#ca8a04' },
+  ];
+  const WEBS = [
+    { id: 'web', nombre: 'Firztnet · reparaciones', tag: 'Soporte técnico en Madrid', url: 'https://firztnet.es/', dir: 'firztnet.es', w1: '#0d1730', w2: '#070b14', wa: '#34e0a1' },
+    { id: 'globo', nombre: 'Firztweb', tag: 'Webs y apps a medida', url: 'https://webs.firztnet.es/', dir: 'webs.firztnet.es', w1: '#2c1f47', w2: '#140e21', wa: '#b48cff' },
+    { id: 'barras', nombre: 'TechCompara', tag: 'Comparativas de informática', url: 'https://techcompara.es/', dir: 'techcompara.es', w1: '#0f5f66', w2: '#0a3236', wa: '#ffa23a' },
+    { id: 'tarjeta', nombre: 'Tarjeta digital', tag: 'Roberto Bazan · contacto y QR', url: 'https://firztnet.es/tarjeta/', dir: 'firztnet.es/tarjeta', w1: '#3a2a12', w2: '#120d07', wa: '#e8c27a', tarjeta: true },
+  ];
+  const sis = (id) => SISTEMAS.find((s) => s.id === id);
 
-  // Buscador: filtra por nombre, descripción o dirección; Intro abre el primero
-  const q = document.getElementById('q');
-  const all = [...document.querySelectorAll('a.sys, a.web')];
-  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  q.addEventListener('input', () => {
-    const t = norm(q.value.trim());
-    for (const a of all) a.classList.toggle('hidden', !!t && !norm(a.textContent).includes(t));
-    document.getElementById('noSys').classList.toggle('hidden', systems.some((a) => !a.classList.contains('hidden')));
-    document.getElementById('noWeb').classList.toggle('hidden', all.some((a) => a.classList.contains('web') && !a.classList.contains('hidden')));
-  });
-  q.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { const first = [...document.querySelectorAll('a.sys, a.web')].find((a) => !a.classList.contains('hidden')); if (first) window.open(first.href, '_blank', 'noopener'); }
-    if (e.key === 'Escape') { q.value = ''; q.dispatchEvent(new Event('input')); q.blur(); }
-  });
+  /* ---------- Pendientes (en este navegador) ---------- */
+  const SEMILLA = [
+    { titulo: 'Veri*Factu en Hostelería, Peluquerías y Talleres', sistema: 'hosteleria', vence: '2026-12-15', impacto: 5, minutos: 180 },
+    { titulo: 'Publicar la 2.8.2 del punto de venta para su tienda', sistema: 'pos', vence: '2026-12-18', impacto: 4, minutos: 5 },
+    { titulo: 'Poner precio a Lavados y Web del parking', sistema: 'parking', vence: '2026-12-19', impacto: 3, minutos: 10 },
+    { titulo: 'Reinstalar Firztnet Impresora 1.4.0 en la peluquería', sistema: 'peluquerias', vence: '2026-12-20', impacto: 3, minutos: 25 },
+    { titulo: 'Importar el catálogo de la tienda nueva', sistema: 'pos', vence: '2026-12-21', impacto: 3, minutos: 15 },
+    { titulo: 'Finanzas: Railway y dominio', sistema: 'finanzas', vence: '2026-12-23', impacto: 2, minutos: 40 },
+    { titulo: 'Alérgenos y fotos de la carta del bar', sistema: 'hosteleria', vence: '2026-12-25', impacto: 2, minutos: 60 },
+  ];
+  let tareas = guardado('mesa-tareas', null);
+  if (!Array.isArray(tareas)) { tareas = SEMILLA.map((t, i) => ({ id: 't' + Date.now().toString(36) + i, ...t })); guardar('mesa-tareas', tareas); }
+  let hechas = guardado('mesa-hechas', []);   // [{titulo, sistema, dia}]
+  const guardarTodo = () => { guardar('mesa-tareas', tareas); guardar('mesa-hechas', hechas); };
 
-  // Atajos de teclado: 1–9 y 0 (el décimo) abren un sistema, / va al buscador
-  document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target === q) return;
-    if (e.key === '/') { e.preventDefault(); q.focus(); return; }
-    const n = e.key === '0' ? 10 : Number(e.key);
-    const order = [...document.querySelectorAll('#systems a.sys')];
-    if (n >= 1 && n <= order.length) window.open(order[n - 1].href, '_blank', 'noopener');
-  });
-
-  // ---------- Mover tarjetas dentro de su sección ----------
-  // Ratón: pulsar y arrastrar. Móvil: mantener pulsada medio segundo y mover. El orden se guarda en este navegador.
-  const KEY = 'mis-sistemas-orden';
-  const groups = [document.getElementById('systems'), document.getElementById('webs')];
-  const original = groups.map((g) => [...g.children].map((a) => a.href));
-  const load = () => { try { return JSON.parse((localStorage.getItem(KEY) || '{}').replaceAll('https://reparaciones.firztnet.es/', 'https://central.firztnet.es/')) || {}; } catch { return {}; } };
-  const renumber = () => document.querySelectorAll('#systems a.sys').forEach((a, i) => { a.querySelector('kbd').textContent = i === 9 ? 0 : i < 9 ? i + 1 : ''; });
-  const isOriginal = () => groups.every((g, i) => [...g.children].every((a, j) => a.href === original[i][j]));
-  const resetBtn = document.getElementById('resetOrder');
-  const save = () => {
-    const data = {};
-    groups.forEach((g) => { data[g.id] = [...g.children].map((a) => a.href); });
-    try { isOriginal() ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
-    resetBtn.classList.toggle('hidden', isOriginal());
-    renumber();
+  /* El motor: urgencia + importancia + rapidez + mejor momento del día. Devuelve puntos y motivos. */
+  const puntuar = (t) => {
+    const d = difDias(t.vence);
+    const urg = d < 0 ? 40 + Math.min(-d, 7) * 6 : Math.max(0, 30 - d * 4);
+    const imp = t.impacto * 9;
+    const rapida = t.minutos <= 15 ? 12 : t.minutos <= 30 ? 6 : 0;
+    const momento = (h < 12 && t.minutos >= 60) || (h >= 12 && t.minutos <= 30) ? 8 : 0;
+    const puntos = Math.round(Math.min(99, urg + imp + rapida + momento));
+    const m = [];
+    if (d < 0) m.push(`lleva ${-d} día${d === -1 ? '' : 's'} de retraso`); else if (d === 0) m.push('vence hoy'); else if (d === 1) m.push('vence mañana'); else if (d <= 3) m.push(`vence en ${d} días`);
+    if (t.impacto >= 4) m.push('es importante');
+    if (rapida >= 12) m.push(`son ${t.minutos} min`);
+    if (momento) m.push(t.minutos >= 60 ? 'la mañana es tu mejor rato para concentrarte' : 'cabe en un hueco');
+    return { ...t, d, puntos, motivos: m };
   };
-  const apply = (data) => {
-    for (const g of groups) {
-      const hrefs = data[g.id];
-      if (!Array.isArray(hrefs)) continue;
-      const cards = [...g.children];
-      // Las que estén guardadas, en su orden; las nuevas que se añadan a la página, al final
-      hrefs.map((h) => cards.find((a) => a.href === h)).filter(Boolean).forEach((a) => g.append(a));
-      cards.filter((a) => !hrefs.includes(a.href)).forEach((a) => g.append(a));
-    }
+  const visibles = () => tareas.filter((t) => !t.hasta || t.hasta <= dia()).map(puntuar).sort((a, b) => b.puntos - a.puntos);
+  const colorP = (p) => p >= 85 ? 'var(--ko)' : p >= 65 ? 'var(--ac)' : p >= 45 ? 'var(--av)' : 'var(--mu)';
+  let sel = 0;
+
+  const pintarBandeja = () => {
+    const lista = visibles();
+    const hoy = dia();
+    const hechasHoy = hechas.filter((x) => x.dia === hoy).length;
+    const total = lista.length + hechasHoy;
+    $('#railN').textContent = lista.length; $('#railN').classList.toggle('hidden', !lista.length);
+    $('#bandejaSub').textContent = lista.length ? `${lista.length} pendiente${lista.length === 1 ? '' : 's'} · el motor las ordena` : 'nada pendiente';
+    $('#hechasT').textContent = `${hechasHoy}/${total} hechas`;
+    $('#prog').style.width = total ? (hechasHoy / total) * 100 + '%' : '100%';
+    if (!lista.length) { $('#bandeja').innerHTML = '<div class="vacio"><b>Bandeja a cero 🎉</b>Día ganado. Añade un pendiente con «+ Pendiente» o la tecla N.</div>'; return; }
+    sel = Math.min(sel, lista.length - 1);
+    const grupos = [['Antes de las 10', (t) => t.minutos <= 15 && t.d <= 1], ['Hoy', (t) => !(t.minutos <= 15 && t.d <= 1) && t.d <= 2], ['Más adelante', (t) => t.d > 2]];
+    let i = 0;
+    $('#bandeja').innerHTML = grupos.map(([nombre, f]) => {
+      const g = lista.filter(f); if (!g.length) return '';
+      return `<div class="grupo"><span>${nombre}</span><span>${g.reduce((a, t) => a + Number(t.minutos || 0), 0)} min</span></div>` + g.map((t) => { const s = sis(t.sistema) || SISTEMAS[5]; const n = i++; return `
+        <div class="item ${n === sel ? 'sel' : ''}" data-id="${t.id}" data-n="${n}">
+          <span class="ico" style="--c1:${s.c1};--c2:${s.c2}">${icono(s.id)}</span>
+          <div><b>${esc(t.titulo)}</b><div class="por">${s.nombre}${t.motivos.length ? ' · <i>' + t.motivos.join(' · ') + '</i>' : ''}</div>
+            <div class="acc"><a class="btn peq neg" href="${s.url}" target="_blank" rel="noopener">Abrir ${s.nombre} ↗</a><button class="btn peq" type="button" data-a="hecho">✓ Hecho</button><button class="btn peq" type="button" data-a="manana">Mañana</button><button class="btn peq" type="button" data-a="borrar">Borrar</button></div></div>
+          <div class="der"><span class="punt mono" style="--pc:${colorP(t.puntos)}" title="Prioridad sobre 100">${t.puntos}</span><span class="min mono">${t.minutos} min</span></div>
+        </div>`; }).join('');
+    }).join('');
   };
-  apply(load());
-  resetBtn.classList.toggle('hidden', isOriginal());
-  renumber();
-  resetBtn.addEventListener('click', () => {
-    const data = {}; groups.forEach((g, i) => { data[g.id] = original[i]; });
-    apply(data); save();
+  // El orden en pantalla (por grupos) manda para J/K
+  const enPantalla = () => [...document.querySelectorAll('#bandeja .item')];
+  const accion = (id, a) => {
+    const t = tareas.find((x) => x.id === id); if (!t) return;
+    if (a === 'hecho') { tareas = tareas.filter((x) => x !== t); hechas.push({ titulo: t.titulo, sistema: t.sistema, dia: dia() }); hechas = hechas.slice(-400); avisar('Hecho ✓'); }
+    if (a === 'manana') { t.hasta = masDias(1); if (difDias(t.vence) < 1) t.vence = masDias(1); avisar('Pasado a mañana'); }
+    if (a === 'borrar') { tareas = tareas.filter((x) => x !== t); avisar('Borrado'); }
+    guardarTodo(); pintarTodo(); responder(preguntaActual);
+  };
+  $('#bandeja').addEventListener('click', (e) => {
+    const it = e.target.closest('.item'); if (!it) return;
+    const b = e.target.closest('[data-a]');
+    if (b) { accion(it.dataset.id, b.dataset.a); return; }
+    if (e.target.closest('a')) return;
+    sel = Number(it.dataset.n); pintarBandeja();
   });
 
-  // Animación suave: cada tarjeta se desliza desde donde estaba (técnica FLIP)
-  const flip = (g, change) => {
-    const before = new Map([...g.children].map((a) => [a, a.getBoundingClientRect()]));
-    change();
-    for (const a of g.children) {
-      if (a.classList.contains('dragging')) continue;
-      const b = before.get(a), n = a.getBoundingClientRect();
-      const dx = b.left - n.left, dy = b.top - n.top;
-      if (!dx && !dy) continue;
-      a.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.3,1)' });
-    }
+  // Formulario
+  $('#fSis').innerHTML = SISTEMAS.map((s) => `<option value="${s.id}">${s.nombre}</option>`).join('');
+  const abrirForm = (sistema) => { $('#form').classList.add('on'); $('#form').vence.value = dia(); if (sistema) $('#fSis').value = sistema; $('#form').titulo.focus(); $('#bandeja-caja').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('#nuevo').onclick = () => abrirForm();
+  $('#cancelar').onclick = () => $('#form').classList.remove('on');
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault(); const f = e.target;
+    tareas.push({ id: 't' + Date.now().toString(36), titulo: f.titulo.value.trim(), sistema: f.sistema.value, vence: f.vence.value, impacto: Number(f.impacto.value), minutos: Math.max(1, Number(f.minutos.value) || 15) });
+    guardarTodo(); f.reset(); f.classList.remove('on'); avisar('Añadido a la bandeja'); pintarTodo(); responder(preguntaActual);
+  });
+
+  /* ---------- Comprobación de los sistemas (real) e historial de 30 días ---------- */
+  let hist = guardado('mesa-historial', {});      // { id: { 'AAAA-MM-DD': [ok, total] } }
+  const ultimo = guardado('mesa-ultimo', null);   // estado de la visita anterior
+  const medidas = {};                             // { id: { ok, ms } }
+  const anotar = (id, ok) => { const d = dia(); hist[id] = hist[id] || {}; const r = hist[id][d] || [0, 0]; r[0] += ok ? 1 : 0; r[1] += 1; hist[id][d] = r;
+    for (const k of Object.keys(hist[id])) if (difDias(k) < -40) delete hist[id][k]; };
+  const comprobar = (url) => new Promise((res) => {
+    const t0 = performance.now(), stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000);
+    fetch(url, { mode: 'no-cors', cache: 'no-store', signal: stop.signal }).then(() => res({ ok: true, ms: Math.round(performance.now() - t0) }), () => res({ ok: false, ms: null })).finally(() => clearTimeout(timer));
+  });
+  const disponibilidad = (id) => { let ok = 0, tot = 0; for (const [k, [a, b]] of Object.entries(hist[id] || {})) if (difDias(k) > -30) { ok += a; tot += b; } return tot ? (ok / tot) * 100 : null; };
+  const comprobarTodo = async () => {
+    $('#estadoT').textContent = 'Comprobando los sistemas…'; $('#estado').className = 'estado-global';
+    const todos = [...SISTEMAS, ...WEBS];
+    await Promise.all(todos.map(async (x) => { const r = await comprobar(x.url); medidas[x.id] = r; anotar(x.id, r.ok); pintarTodo(); }));
+    guardar('mesa-historial', hist);
+    const caidos = todos.filter((x) => !medidas[x.id].ok);
+    $('#estado').className = 'estado-global ' + (caidos.length ? 'ko' : 'ok');
+    $('#estadoT').textContent = caidos.length ? `No responde: ${caidos.map((x) => x.nombre).join(', ')}` : `${SISTEMAS.length} sistemas · ${WEBS.length} webs funcionando`;
+    pintarCambios(); responder(preguntaActual);
+    guardar('mesa-ultimo', { cuando: Date.now(), caidos: caidos.map((x) => x.id) });
+  };
+  $('#recomprobar').onclick = comprobarTodo;
+
+  const pintarPulso = () => {
+    const ms = SISTEMAS.map((s) => medidas[s.id]?.ms).filter(Boolean);
+    const max = Math.max(600, ...ms);
+    $('#pulso').innerHTML = SISTEMAS.map((s) => { const m = medidas[s.id]; const v = m?.ms;
+      const pc = !m ? 'var(--line2)' : !m.ok ? 'var(--ko)' : v > 1200 ? 'var(--av)' : 'var(--ok)';
+      return `<div class="pfila"><span>${s.nombre}</span><span class="pbar"><i style="--pc:${pc};width:${!m ? 0 : !m.ok ? 100 : Math.max(4, (v / max) * 100)}%"></i></span><span class="mono">${!m ? '…' : !m.ok ? 'caído' : v + ' ms'}</span></div>`; }).join('');
+  };
+  const pintarCambios = () => {
+    const out = [];
+    const caidos = SISTEMAS.filter((s) => medidas[s.id] && !medidas[s.id].ok);
+    const lentos = SISTEMAS.filter((s) => medidas[s.id]?.ok).sort((a, b) => medidas[b.id].ms - medidas[a.id].ms);
+    if (caidos.length) out.push([`${caidos.map((s) => s.nombre).join(', ')} no responde`, 'Ábrelo para ver qué le pasa o mira sus registros en Railway.']);
+    if (ultimo && ultimo.caidos?.length) { const vuelven = ultimo.caidos.filter((id) => medidas[id]?.ok).map((id) => (sis(id) || WEBS.find((w) => w.id === id))?.nombre).filter(Boolean); if (vuelven.length) out.push([`${vuelven.join(', ')} vuelve a funcionar`, 'En tu visita anterior no respondía.']); }
+    if (lentos.length) out.push([`El más lento ahora: ${lentos[0].nombre}`, `${medidas[lentos[0].id].ms} ms. Por debajo de 1 segundo es normal.`]);
+    if (ultimo) { const horas = Math.round((Date.now() - ultimo.cuando) / 36e5); out.push([horas < 1 ? 'Última visita hace un rato' : `Última visita hace ${horas < 48 ? horas + ' h' : Math.round(horas / 24) + ' días'}`, !caidos.length && !(ultimo.caidos || []).length ? 'Desde entonces, todo sigue en línea.' : 'Revisa los avisos de arriba.']); }
+    else out.push(['Primera visita en este navegador', 'Desde hoy se guarda el historial de 30 días de cada sistema.']);
+    $('#hallazgos').innerHTML = out.slice(0, 4).map(([b, s]) => `<div class="hall"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
   };
 
-  // Tarjeta digital: sus botones no abren la tarjeta ni la arrastran
+  const pintarSemana = () => {
+    const hoy = dia();
+    const lunes = masDias(-((new Date().getDay() + 6) % 7));
+    const hHoy = hechas.filter((x) => x.dia === hoy).length;
+    const hSem = hechas.filter((x) => x.dia >= lunes).length;
+    $('#cHoy').textContent = hHoy; $('#cHoyE').textContent = visibles().length ? `quedan ${visibles().length}` : 'bandeja a cero';
+    $('#cSem').textContent = hSem; $('#cSemE').textContent = 'desde el lunes';
+    const ups = SISTEMAS.map((s) => disponibilidad(s.id)).filter((x) => x != null);
+    $('#cUp').textContent = ups.length ? (ups.reduce((a, b) => a + b, 0) / ups.length).toFixed(1).replace('.', ',') + ' %' : '—';
+    $('#cUpE').textContent = 'según tus comprobaciones';
+    const nombres = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+    $('#racha').innerHTML = nombres.map((n, i) => { const d = masDias(i, new Date(lunes + 'T12:00')); const si = hechas.some((x) => x.dia === d); return `<i class="${si ? 'si' : ''} ${d === hoy ? 'hoy' : ''}" title="${d}">${n}</i>`; }).join('');
+  };
+
+  /* ---------- Tarjetas de los sistemas (todas iguales) ---------- */
+  let modoOrden = guardado('mesa-orden', 'atencion');
+  const pendientesDe = (id) => visibles().filter((t) => t.sistema === id);
+  const pintarSistemas = () => {
+    const lista = [...SISTEMAS];
+    if (modoOrden === 'atencion') { const peso = (s) => (medidas[s.id] && !medidas[s.id].ok ? 1000 : 0) + pendientesDe(s.id).reduce((a, t) => a + t.puntos, 0); lista.sort((a, b) => peso(b) - peso(a)); }
+    document.querySelectorAll('#orden button').forEach((b) => b.classList.toggle('on', b.dataset.o === modoOrden));
+    $('#sistemas').innerHTML = lista.map((s, i) => {
+      const m = medidas[s.id], pend = pendientesDe(s.id), up = disponibilidad(s.id);
+      const barras = Array.from({ length: 30 }, (_, k) => { const r = (hist[s.id] || {})[masDias(k - 29)]; return !r ? '' : r[0] === r[1] ? 'ok' : r[0] === 0 ? 'x' : 'm'; });
+      const ec = m && !m.ok ? 'var(--ko)' : pend.length ? (pend[0].puntos >= 65 ? 'var(--ac)' : 'var(--av)') : 'var(--ok)';
+      const aviso = m && !m.ok ? 'No responde ahora mismo' : pend.length ? `${pend.length > 1 ? pend.length + ' pendientes · ' : ''}${pend[0].titulo}` : 'Sin pendientes';
+      return `<article class="s" data-sis="${s.id}" data-busca="${esc((s.nombre + ' ' + s.tag + ' ' + s.url).toLowerCase())}" style="--c1:${s.c1};--c2:${s.c2};--ec:${ec}">
+        <a class="cab" href="${s.url}" target="_blank" rel="noopener"><span class="ico">${icono(s.id)}</span><div><b>${s.nombre}</b><small>${s.tag}</small></div><kbd class="tecla">${i < 9 ? i + 1 : i === 9 ? 0 : '·'}</kbd></a>
+        <div class="uptime" title="Últimos 30 días (según tus visitas)">${barras.map((c) => `<i class="${c}"></i>`).join('')}</div>
+        <div class="fila-up mono"><span>hace 30 días</span><span>${up == null ? 'sin datos aún' : up.toFixed(1).replace('.', ',') + ' % disponible'}</span></div>
+        <div class="nums"><div><small>Estado</small><b style="color:${!m ? 'var(--mu)' : m.ok ? 'var(--ok)' : 'var(--ko)'}">${!m ? '…' : m.ok ? 'En línea' : 'Caído'}</b></div><div><small>Respuesta</small><b>${m?.ok ? m.ms + ' ms' : '—'}</b></div><div><small>Pendientes</small><b>${pend.length}</b></div></div>
+        <div class="aviso"><i></i><span>${esc(aviso)}</span></div>
+        <div class="pie"><a class="btn neg" href="${s.url}" target="_blank" rel="noopener">Abrir</a><button class="btn" type="button" data-nuevo="${s.id}">+ Pendiente</button></div>
+      </article>`; }).join('');
+    filtrar();
+  };
+  $('#orden').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; modoOrden = b.dataset.o; guardar('mesa-orden', modoOrden); pintarSistemas(); });
+  $('#sistemas').addEventListener('click', (e) => { const b = e.target.closest('[data-nuevo]'); if (b) abrirForm(b.dataset.nuevo); });
+
+  const pintarWebs = () => {
+    $('#webs').innerHTML = WEBS.map((w) => { const m = medidas[w.id]; return `<a class="w" href="${w.url}" target="_blank" rel="noopener" data-busca="${esc((w.nombre + ' ' + w.tag + ' ' + w.dir).toLowerCase())}" style="--w1:${w.w1};--w2:${w.w2};--wa:${w.wa}">
+      <span class="ico">${icono(w.id)}</span><div><b>${w.nombre}</b><small>${w.tag}</small><span class="dir">${w.dir}</span>
+      ${w.tarjeta ? `<span class="tj-acc"><span role="button" tabindex="0" data-tj="wa" title="Enviar la tarjeta por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1 .1-1.2l-.4-.2Z"/></svg>WhatsApp</span><span role="button" tabindex="0" data-tj="copiar" title="Copiar el enlace">Copiar</span><span role="button" tabindex="0" data-tj="qr" title="Enseñar el código QR">QR</span></span>` : ''}</div>
+      <span class="est ${!m ? '' : m.ok ? 'ok' : 'ko'}" title="${!m ? 'Comprobando…' : m.ok ? 'Funcionando' : 'No responde'}"></span></a>`; }).join('');
+    filtrar();
+  };
+
+  /* ---------- Tarjeta digital ---------- */
   const TARJETA = 'https://firztnet.es/tarjeta/';
-  const tjAviso = (t) => { const el = document.getElementById('tjAviso'); el.textContent = t; el.classList.add('on'); clearTimeout(tjAviso.t); tjAviso.t = setTimeout(() => el.classList.remove('on'), 2200); };
-  const tjAccion = (tipo) => {
-    if (tipo === 'wa') {
-      const texto = `Hola, te paso mi tarjeta digital: reparación de ordenadores, páginas web y software de gestión. Guarda mi contacto aquí 👇\n${TARJETA}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
-    }
-    if (tipo === 'copiar') {
-      (navigator.clipboard ? navigator.clipboard.writeText(TARJETA) : Promise.reject()).then(() => tjAviso('Enlace copiado'), () => tjAviso(TARJETA));
-    }
-    if (tipo === 'qr') document.getElementById('tjVelo').classList.add('on');
-    if (tipo === 'cerrar') document.getElementById('tjVelo').classList.remove('on');
+  const tj = (tipo) => {
+    if (tipo === 'wa') window.open(`https://wa.me/?text=${encodeURIComponent(`Hola, te paso mi tarjeta digital: reparación de ordenadores, páginas web y software de gestión. Guarda mi contacto aquí 👇\n${TARJETA}`)}`, '_blank', 'noopener');
+    if (tipo === 'copiar') (navigator.clipboard ? navigator.clipboard.writeText(TARJETA) : Promise.reject()).then(() => avisar('Enlace copiado'), () => avisar(TARJETA));
+    if (tipo === 'qr') $('#tjVelo').classList.add('on');
+    if (tipo === 'cerrar') $('#tjVelo').classList.remove('on');
   };
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tj]');
-    if (b) { e.preventDefault(); e.stopPropagation(); tjAccion(b.dataset.tj); return; }
-    if (e.target.id === 'tjVelo') tjAccion('cerrar');
-  }, true);
-  document.addEventListener('keydown', (e) => {
-    const b = e.target.closest && e.target.closest('[data-tj]');
-    if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); tjAccion(b.dataset.tj); }
-    if (e.key === 'Escape') tjAccion('cerrar');
-  }, true);
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-tj]'); if (b) { e.preventDefault(); e.stopPropagation(); tj(b.dataset.tj); return; } if (e.target.id === 'tjVelo') tj('cerrar'); }, true);
 
-  let drag = null;      // { card, group, startX, startY, active, pointerId, timer }
-  let justDragged = false;
-  // La tarjeta sigue al puntero: se desplaza desde su hueco en la cuadrícula hasta donde esté el ratón o el dedo
-  const follow = (d) => {
-    const g = d.group.getBoundingClientRect();
-    const x = d.x - g.left - d.grabX - d.card.offsetLeft;
-    const y = d.y - g.top - d.grabY - d.card.offsetTop;
-    d.card.style.transform = `translate(${x}px, ${y}px) scale(1.04) rotate(-1.2deg)`;
+  /* ---------- Pregúntale a tu mesa (y buscador) ---------- */
+  let preguntaActual = '¿Qué hago hoy?';
+  const sinAcentos = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const filtrar = () => {
+    const v = sinAcentos($('#q').value.trim());
+    const pregunta = /^(que|qué|como|cómo|quien|quién|va |hay |\?|¿)/.test(v) || v.includes('?');
+    let n = 0;
+    document.querySelectorAll('[data-busca]').forEach((el) => { const ok = !v || pregunta || sinAcentos(el.dataset.busca).includes(v.replace(/^abre\s+/, '')); el.classList.toggle('hidden', !ok); if (ok && el.matches('.s')) n++; });
+    $('#noSis').classList.toggle('hidden', n > 0);
   };
-  const start = (d) => {
-    d.active = true;
-    d.card.getAnimations().forEach((an) => an.cancel());   // por si aún se estaba posando de un arrastre anterior
-    const r = d.card.getBoundingClientRect();
-    d.grabX = d.startX - r.left; d.grabY = d.startY - r.top;
-    d.x = d.startX; d.y = d.startY;
-    d.card.classList.add('dragging');
-    d.group.classList.add('drop-zone');
-    document.body.classList.add('moving');
-    follow(d);
-    if (navigator.vibrate) navigator.vibrate(15);
-  };
-  const end = () => {
-    if (!drag) return;
-    clearTimeout(drag.timer);
-    if (drag.active) {
-      const card = drag.card;
-      const from = card.style.transform;
-      card.classList.remove('dragging');
-      card.style.transform = '';
-      // Al soltar, la tarjeta se posa suavemente en su nuevo sitio
-      card.animate([{ transform: from }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.3,1)' });
-      drag.group.classList.remove('drop-zone');
-      document.body.classList.remove('moving');
-      justDragged = true; setTimeout(() => { justDragged = false; }, 50);
-      save();
+  const responder = (texto) => {
+    preguntaActual = texto;
+    const q = sinAcentos(texto);
+    const lista = visibles();
+    const caidos = SISTEMAS.filter((s) => medidas[s.id] && !medidas[s.id].ok);
+    const comprobados = Object.keys(medidas).length;
+    let r;
+    const abre = SISTEMAS.find((s) => q.replace(/^abre\s+/, '').length > 2 && (sinAcentos(s.nombre).includes(q.replace(/^abre\s+/, '')) || q.includes(sinAcentos(s.nombre))));
+    if (/^abre\s/.test(q) && abre) { r = `Abriendo <b>${abre.nombre}</b>…`; window.open(abre.url, '_blank', 'noopener'); }
+    else if (/(bien|caid|funciona|estado|respond)/.test(q)) {
+      r = !comprobados ? 'Estoy comprobando los sistemas…' : caidos.length ? `<b>${caidos.map((s) => s.nombre).join(', ')}</b> no responde ahora mismo. El resto, en línea.` : `Todo en línea: <b>${SISTEMAS.length} sistemas y ${WEBS.length} webs</b> responden. El más lento tarda ${Math.max(...SISTEMAS.map((s) => medidas[s.id]?.ms || 0))} ms.`;
+    } else if (/(cambi|nuevo|novedad)/.test(q)) {
+      r = ultimo ? `Desde tu última visita: ${caidos.length ? `<b>${caidos.map((s) => s.nombre).join(', ')}</b> ha dejado de responder` : 'ningún sistema ha fallado'}. Tienes <b>${lista.length}</b> pendientes${lista.filter((t) => t.d < 0).length ? `, <b>${lista.filter((t) => t.d < 0).length} atrasado${lista.filter((t) => t.d < 0).length > 1 ? 's' : ''}</b>` : ''}.` : 'Es tu primera visita en este navegador: desde hoy apunto qué cambia entre una visita y otra.';
+    } else if (/(rapid|corto|minuto|hueco)/.test(q)) {
+      const rap = lista.filter((t) => t.minutos <= 15);
+      r = rap.length ? `Lo que se hace en un rato: ${rap.slice(0, 3).map((t) => `<b>${esc(t.titulo)}</b> (${t.minutos} min)`).join(', ')}.` : 'No tienes nada de menos de 15 minutos. Buen momento para lo largo.';
+    } else if (/(hago|hoy|plan|empiezo|prioridad|toca)/.test(q) || !q) {
+      if (!lista.length) r = 'Bandeja a cero. Hoy puedes dedicarte a <b>algo nuevo</b> o adelantar trabajo.';
+      else {
+        const rap = lista.filter((t) => t.minutos <= 15 && t.d <= 1).slice(0, 2);
+        const largo = lista.find((t) => t.minutos >= 60);
+        const p1 = lista[0];
+        r = rap.length ? `Empieza por lo que se cierra en minutos: ${rap.map((t) => `<b>${esc(t.titulo)}</b>`).join(' y ')}.` : `Lo primero: <b>${esc(p1.titulo)}</b> (${p1.motivos.join(', ') || 'es lo más importante'}).`;
+        if (largo) r += ` Después reserva <b>${Math.round(largo.minutos / 60 * 10) / 10} h para ${esc(largo.titulo)}</b>${largo.d < 0 ? `: lleva ${-largo.d} día${largo.d === -1 ? '' : 's'} de retraso` : ''}.`;
+        if (caidos.length) r = `Antes de nada: <b>${caidos.map((s) => s.nombre).join(', ')}</b> no responde. ` + r;
+      }
+    } else {
+      const words = q.split(/\s+/).filter((w) => w.length > 2);
+      const t = lista.filter((x) => words.some((w) => sinAcentos(x.titulo + ' ' + (sis(x.sistema)?.nombre || '')).includes(w)));
+      const s = SISTEMAS.filter((x) => words.some((w) => sinAcentos(x.nombre + ' ' + x.tag).includes(w)));
+      r = t.length ? `Pendientes que encajan: ${t.slice(0, 3).map((x) => `<b>${esc(x.titulo)}</b>`).join(', ')}.` : s.length ? `Te dejo a la vista <b>${s.map((x) => x.nombre).join(', ')}</b>. Escribe «abre ${sinAcentos(s[0].nombre)}» para abrirlo.` : 'No encuentro nada con eso. Prueba con «¿qué hago hoy?», «¿va todo bien?» o el nombre de un sistema.';
     }
-    drag = null;
+    $('#resp').innerHTML = `<q>${esc(texto)}</q> → ${r}`;
   };
-  for (const g of groups) {
-    g.addEventListener('pointerdown', (e) => {
-      const card = e.target.closest('a.sys, a.web');
-      if (!card || e.button > 0 || q.value || e.target.closest('[data-tj]')) return;
-      drag = { card, group: g, startX: e.clientX, startY: e.clientY, active: false, pointerId: e.pointerId, touch: e.pointerType !== 'mouse' };
-      // En el móvil hay que mantener pulsado para no confundirlo con desplazar la página
-      if (drag.touch) drag.timer = setTimeout(() => { if (drag && !drag.active) start(drag); }, 450);
-    });
-  }
-  document.addEventListener('pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.pointerId) return;
-    const moved = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
-    if (!drag.active) {
-      if (drag.touch) { if (moved > 10) { clearTimeout(drag.timer); drag = null; } return; }
-      if (moved < 6) return;
-      start(drag);
-    }
-    e.preventDefault();
-    drag.x = e.clientX; drag.y = e.clientY;
-    follow(drag);
-    const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('a.sys, a.web');
-    if (!over || over === drag.card || over.parentElement !== drag.group) return;
-    const r = over.getBoundingClientRect();
-    const after = e.clientY > r.bottom || (e.clientY >= r.top && e.clientX > r.left + r.width / 2);
-    const target = after ? over.nextElementSibling : over;
-    if (target === drag.card || target === drag.card.nextElementSibling && !after) return;
-    flip(drag.group, () => drag.group.insertBefore(drag.card, target));
-    follow(drag);   // su hueco ha cambiado: que siga pegada al puntero
-  }, { passive: false });
-  document.addEventListener('pointerup', end);
-  document.addEventListener('pointercancel', end);
-  // Mientras se arrastra en el móvil, la página no se desplaza
-  document.addEventListener('touchmove', (e) => { if (drag?.active) e.preventDefault(); }, { passive: false });
-  // Tras soltar, no abrir el sistema; y sin el menú del enlace al mantener pulsado
-  document.addEventListener('click', (e) => { if (justDragged && e.target.closest('a.sys, a.web')) { e.preventDefault(); e.stopPropagation(); } }, true);
-  document.addEventListener('contextmenu', (e) => { if (drag?.active) e.preventDefault(); });
-  document.addEventListener('dragstart', (e) => { if (e.target.closest?.('a.sys, a.web')) e.preventDefault(); });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#q').value.trim(); responder(v || '¿Qué hago hoy?'); });
+  $('#q').addEventListener('input', filtrar);
+  document.querySelectorAll('[data-pregunta]').forEach((b) => b.onclick = () => responder(b.dataset.pregunta));
+
+  /* ---------- Teclado ---------- */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { tj('cerrar'); $('#form').classList.remove('on'); if (document.activeElement === $('#q')) { $('#q').value = ''; filtrar(); $('#q').blur(); } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select, textarea')) return;
+    if (e.key === '/') { e.preventDefault(); $('#q').focus(); return; }
+    const items = enPantalla(); const k = e.key.toLowerCase();
+    if (k === 'n') { e.preventDefault(); abrirForm(); return; }
+    if ((k === 'j' || k === 'k') && items.length) { const pos = items.findIndex((x) => Number(x.dataset.n) === sel); const nuevo = items[Math.max(0, Math.min(items.length - 1, pos + (k === 'j' ? 1 : -1)))]; sel = Number(nuevo.dataset.n); pintarBandeja(); enPantalla().find((x) => Number(x.dataset.n) === sel)?.scrollIntoView({ block: 'nearest' }); return; }
+    const actual = items.find((x) => Number(x.dataset.n) === sel);
+    if (actual && (k === 'h' || k === 'm')) { accion(actual.dataset.id, k === 'h' ? 'hecho' : 'manana'); return; }
+    if (actual && e.key === 'Enter') { actual.querySelector('a.btn')?.click(); return; }
+    const n = e.key === '0' ? 10 : Number(e.key);
+    const cards = [...document.querySelectorAll('#sistemas .s:not(.hidden)')];
+    if (n >= 1 && n <= cards.length) window.open(cards[n - 1].querySelector('a.cab').href, '_blank', 'noopener');
+  });
+
+  const pintarTodo = () => { pintarBandeja(); pintarPulso(); pintarSemana(); pintarSistemas(); pintarWebs(); };
+  pintarTodo(); pintarCambios(); responder(preguntaActual);
+  comprobarTodo();
+  setInterval(comprobarTodo, 5 * 60 * 1000);   // vuelve a comprobar cada 5 minutos
+})();
 </script>
 </body>
 </html>
