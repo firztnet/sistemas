@@ -1,0 +1,15 @@
+# Servicio de la mesa. Guía paso a paso: docs/PUBLICAR.md
+name = "firztnet-mesa"
+main = "servicio.js"
+compatibility_date = "2026-10-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+ORIGENES = "https://sistemas.firztnet.es"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "firztnet-mesa"
+database_id = "PEGA-AQUI-EL-IDENTIFICADOR"

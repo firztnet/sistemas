@@ -1,13 +1,21 @@
 {
+  "id": "/",
   "name": "Mis sistemas · Firztnet",
   "short_name": "Sistemas",
+  "description": "Bandeja de tareas y estado de los sistemas de Firztnet.",
+  "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f4f8",
-  "theme_color": "#f3f4f8",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nueva tarea", "url": "./?accion=nueva", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Concentrarme", "url": "./?accion=foco", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

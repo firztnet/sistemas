@@ -1,0 +1,10 @@
+{
+  "name": "firztnet-mesa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ver": "node herramientas/servidor-local.mjs",
+    "pruebas": "node --test \"pruebas/*.test.mjs\"",
+    "version": "node herramientas/version.mjs"
+  }
+}
