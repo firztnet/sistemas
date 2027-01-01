@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { dia, masDias } from '../js/util.js';
 import { migrarAntiguo, migrarHistorial, normalizar, fusionar, exportar, leerImportacion } from '../js/modelo.js';
 import { puntuar, visibles, planDelDia, filtrar, FILTRO_VACIO } from '../js/prioridad.js';
-import { semana, disponibilidad } from '../js/estadisticas.js';
+import { semana, disponibilidad, faltanDatos } from '../js/estadisticas.js';
+import { textoEstado, resumen } from '../js/textos-estado.js';
 import { leerTarea } from '../js/lectura.js';
 import { respuestaSana } from '../js/sano.js';
 
@@ -68,4 +69,23 @@ test('salud: un 200 con página no cuela como sistema sano', async () => {
   assert.equal((await respuestaSana(r('{"ok":true}'), 'json')).ok, true); assert.equal((await respuestaSana(r('{"estado":"ok","base_de_datos":"ok","version":"abc"}'), 'json')).version, 'abc');
   assert.equal((await respuestaSana(r('{"estado":"ok","base_de_datos":"error"}'), 'json')).ok, false);
   assert.equal((await respuestaSana(r('<html>', 200, 'text/html'), 'json')).ok, false); assert.equal((await respuestaSana(r('{"ok":false}'), 'json')).ok, false); assert.equal((await respuestaSana(r('x', 502), 'html')).ok, false);
+});
+
+test('estados: no se afirma más de lo comprobado', () => {
+  assert.equal(textoEstado({ ok: true, ms: 90, verificado: false }, 'json'), 'Responde, sin confirmar');
+  assert.equal(textoEstado({ ok: true, ms: 90, verificado: true }, 'json'), 'Confirma que va bien');
+  assert.equal(textoEstado({ ok: true, ms: 90, verificado: true }, 'html'), 'Su página carga');
+  assert.equal(textoEstado({ ok: false, detalle: 'Contesta con error 500' }, 'json'), 'Da error');
+  assert.equal(textoEstado({ ok: false, detalle: 'No contesta en 12 segundos' }, 'json'), 'No responde');
+  assert.equal(textoEstado({ ok: false, detalle: 'No devuelve una página web' }, 'html'), 'Da error');
+  const r = (...ms) => resumen(ms.map((m, i) => ({ nombre: 'S' + i, m })), 12, 4), bien = { ok: true, ms: 90 };
+  assert.deepEqual(r(bien, bien), ['bien', 'Responden 12 sistemas y 4 webs']);
+  assert.deepEqual(r(bien, { ok: true, ms: 2000 }), ['aviso', 'Todo responde; S1 va lento']);
+  assert.deepEqual(r({ ok: false }, bien, { ok: false }), ['mal', 'Fallan: S0, S2']);
+  assert.deepEqual(r({ ok: true, dudoso: true }, bien), ['aviso', 'Ha fallado una vez: S0']);
+});
+
+test('disponibilidad: hasta 7 días con datos no se da un porcentaje', () => {
+  const con = (n) => disponibilidad(new Map(Array.from({ length: n }, (_, i) => [`a|${masDias(-i, '2027-01-01')}`, { ok: 1, total: 1 }])), ['a'], 30, '2027-01-01');
+  assert.equal(faltanDatos(con(0)), true); assert.equal(faltanDatos(con(1)), true); assert.equal(faltanDatos(con(6)), true); assert.equal(faltanDatos(con(7)), false); assert.equal(con(6).diasConDatos, 6);
 });

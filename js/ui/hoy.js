@@ -21,7 +21,7 @@ const FONDO = `<svg class="guia-fondo" viewBox="0 0 44 44" aria-hidden="true">${
 
 export function pintarHoy() {
   const p = plan(), todas = abiertas(), paraHoy = todas.filter((t) => t.grupo !== 'despues'), mal = caidos(), g = $('#guia');
-  const alerta = mal.length ? `<p class="guia-alerta"><span class="punto mal"></span>Antes de nada: ${esc(unir(mal.map((x) => x.nombre)))} no responde.</p>` : '';
+  const alerta = mal.length ? `<p class="guia-alerta"><span class="punto mal"></span>Antes de nada: ${mal.length === 1 ? 'falla' : 'fallan'} ${esc(unir(mal.map((x) => x.nombre)))}.</p>` : '';
   const preguntas = `<div class="preguntas">${['¿Qué ha cambiado?', '¿Va todo bien?', '¿Qué es lo más rápido?'].map((q) => `<button type="button" class="enlace" data-pregunta="${q}" data-foco="${q}">${q}</button>`).join('')}</div>`;
   g.classList.toggle('ganado', !paraHoy.length);
   const s = semana([...registros.values()]);
@@ -29,7 +29,7 @@ export function pintarHoy() {
     pintar(g, `${FONDO}<div class="guia-uno">${alerta}<h2 id="guiaT">¿Qué hago hoy?</h2><p class="guia-tarea">Bandeja a cero. Día ganado.</p><p class="guia-por">Puedes dedicarte a algo nuevo, adelantar trabajo o cerrar el ordenador sin remordimientos.</p><div class="guia-acc"><button type="button" class="btn oro" data-accion="nueva">Apuntar algo</button></div></div><div class="guia-plan"><h3>Pregúntale a tu mesa</h3>${preguntas}</div>`);
   } else {
     const t = p.pasos[0].tarea, sis = buscarSistema(t.sistema);
-    pintar(g, `${FONDO}<div class="guia-uno ${t.nivel}">${alerta}<h2 id="guiaT">${p.adelantar ? 'Lo de hoy está hecho. Si quieres adelantar…' : '¿Qué hago hoy? Empieza por esto'}</h2>
+    pintar(g, `${FONDO}<div class="guia-uno ${t.nivel}">${alerta}<h2 id="guiaT">${p.adelantar ? 'Día ganado. Si quieres adelantar…' : '¿Qué hago hoy? Empieza por esto'}</h2>
       <p class="guia-tarea">${esc(t.titulo)}</p><p class="guia-por">${t.motivos.length ? esc(mayus(unir(t.motivos))) + '.' : 'Es lo que más pesa de tu bandeja ahora mismo.'}</p>
       <div class="guia-datos"><div>${tuerca(t)}<span>Prioridad<br>${t.nivelT.toLowerCase()}</span></div><div><span class="num">${t.minutos}</span><span>minutos<br>previstos</span></div><div>${icono(sis)}<span>${esc(sis?.nombre || t.sistema)}</span></div></div>
       <div class="guia-acc"><button type="button" class="btn oro" data-foco="g-foco" data-guia="foco" data-id="${t.id}">Empezar ahora</button><button type="button" class="btn" data-foco="g-hecha" data-guia="hecha" data-id="${t.id}">Ya está hecha</button>${todas.length > 1 ? `<button type="button" class="btn" data-foco="g-otra" data-guia="otra" data-id="${t.id}">Otra</button>` : ''}</div></div>
@@ -37,9 +37,11 @@ export function pintarHoy() {
   }
 
   const total = s.hoy + paraHoy.length, pct = total ? Math.round((s.hoy / total) * 100) : 100, tope = Math.max(4, ...s.dias.map((d) => d.n)), dif = s.total - s.anterior;
+  // Sin nada para hoy, «Día ganado» ya lo dice la guía: aquí va cómo llevas la semana
+  const mejor = s.dias.reduce((a, x) => (x.n > a.n ? x : a)), DIA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
   const d = $('#dia');
   const html = `<div class="dia-arriba"><div class="gran-tuerca">${granTuerca(pct)}<div><div class="num">${s.hoy}</div><span>${total ? `de ${total} hoy` : 'hoy'}</span></div></div><div>
-      <h2>${!paraHoy.length ? 'Día ganado' : paraHoy.length === 1 ? 'Te falta una para ganar el día' : `Te faltan ${paraHoy.length} para ganar el día`}</h2><p>${paraHoy.length ? `Unos ${duracion(paraHoy.reduce((a, t) => a + t.minutos, 0))} de trabajo.` : 'Bandeja a cero.'}</p></div></div>
+      <h2>${!paraHoy.length ? 'Tu semana' : paraHoy.length === 1 ? 'Te falta una para ganar el día' : `Te faltan ${paraHoy.length} para ganar el día`}</h2><p>${paraHoy.length ? `Unos ${duracion(paraHoy.reduce((a, t) => a + t.minutos, 0))} de trabajo.` : mejor.n ? `Tu mejor día: el ${DIA[s.dias.indexOf(mejor)]}, con ${plural(mejor.n, 'hecha')}.` : 'Esta semana aún no has cerrado ninguna tarea.'}</p></div></div>
     <ul class="barras" aria-label="Tareas hechas esta semana">${s.dias.map((x, i) => `<li class="${x.ganado ? 'ganado' : ''} ${x.hoy ? 'hoy' : ''} ${x.futuro ? 'futuro' : ''}" title="${plural(x.n, 'hecha')}${x.ganado ? ' · día ganado' : ''}"><span class="tubo"><i style="--h:${x.n ? Math.max(28, (x.n / tope) * 100) : 0}%">${x.n || ''}</i></span><span aria-hidden="true">${'LMXJVSD'[i]}</span><span class="oculto">${['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'][i]}: ${x.n}${x.ganado ? ', día ganado' : ''}</span></li>`).join('')}</ul>
     <div class="dia-pie"><div><b>${s.total}</b>esta semana</div><div><b class="${dif > 0 ? 'sube' : dif < 0 ? 'baja' : ''}">${dif > 0 ? '+' : dif < 0 ? '−' : ''}${dif ? Math.abs(dif) : '='}</b>que la anterior</div><div><b>${s.racha}</b>${s.racha === 1 ? 'día seguido' : 'días seguidos'}</div><div><b>${s.ganados}</b>ganados en 30 días</div></div>`;
   const arco = $('.gran-tuerca .arco', d), antes = arco && getComputedStyle(arco).strokeDasharray;

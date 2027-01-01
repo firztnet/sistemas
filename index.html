@@ -61,7 +61,8 @@
         <section class="caja" id="disponible" aria-label="Disponibilidad de 30 días"></section>
         <section class="caja" aria-labelledby="pulsoT">
           <div class="caja-cab"><h2 id="pulsoT">Pulso</h2><span class="sub" id="pulsoSub"></span><div class="der"><button type="button" class="btn fino" id="comprobar"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></svg>Comprobar</button></div></div>
-          <ul class="pulso" id="pulso"></ul>
+          <ul class="pulso" id="pulso" aria-label="Lo que falla o va lento"></ul>
+          <p class="pulso-bien" id="pulsoBien"></p>
           <ul class="novedades" id="novedades" aria-label="Qué ha cambiado"></ul>
         </section>
       </div>
@@ -69,6 +70,12 @@
 
     <section id="sistemas" aria-labelledby="sistemasT">
       <div class="titulo"><h2 id="sistemasT">Sistemas</h2><div class="seg" id="orden" role="group" aria-label="Orden de los sistemas"><button type="button" data-o="atencion">Lo que pide atención</button><button type="button" data-o="fijo">Orden fijo</button></div></div>
+      <details class="leyenda"><summary>Qué significa cada estado</summary><dl>
+        <div><dt>Confirma que va bien</dt><dd>Hemos leído el estado que publica el sistema y dice que va bien.</dd></div>
+        <div><dt>Responde, sin confirmar</dt><dd>Su servidor contesta, pero el navegador no deja leer si dice que va bien o si da error.</dd></div>
+        <div><dt>Su página carga</dt><dd>La página se abre. No se prueba nada más, tampoco la entrada con contraseña.</dd></div>
+        <div><dt>Punto de venta</dt><dd>No tiene servidor propio: se mira el de Central.</dd></div>
+      </dl></details>
       <div class="sistemas" id="listaSistemas"></div>
     </section>
 

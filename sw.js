@@ -1,6 +1,6 @@
 // La mesa sin conexión. VERSION y ARCHIVOS los escribe herramientas/version.mjs.
-const VERSION = 'cb1b5ccde7';
-const ARCHIVOS = ["apple-touch-icon.png","css/base.css","css/mesa.css","fuentes/geist-latin-ext.woff2","fuentes/geist-latin.woff2","fuentes/geist-mono-latin.woff2","icon-192.png","img/tarjeta-qr.svg","index.html","js/almacen.js","js/app.js","js/asistente.js","js/catalogo.js","js/comprobaciones.js","js/config.js","js/ejemplo.js","js/estadisticas.js","js/estado.js","js/lectura.js","js/modelo.js","js/prioridad.js","js/sano.js","js/sincro.js","js/tema-inicio.js","js/ui/bandeja.js","js/ui/dom.js","js/ui/foco.js","js/ui/hoy.js","js/ui/paleta.js","js/ui/sistemas.js","js/ui/tema.js","js/ui/ventanas.js","js/util.js","logo-firztnet.svg","manifest.webmanifest"];
+const VERSION = '12cbbf3788';
+const ARCHIVOS = ["apple-touch-icon.png","css/base.css","css/mesa.css","fuentes/geist-latin-ext.woff2","fuentes/geist-latin.woff2","fuentes/geist-mono-latin.woff2","icon-192.png","img/tarjeta-qr.svg","index.html","js/almacen.js","js/app.js","js/asistente.js","js/catalogo.js","js/comprobaciones.js","js/config.js","js/ejemplo.js","js/estadisticas.js","js/estado.js","js/lectura.js","js/modelo.js","js/prioridad.js","js/sano.js","js/sincro.js","js/tema-inicio.js","js/textos-estado.js","js/ui/bandeja.js","js/ui/dom.js","js/ui/foco.js","js/ui/hoy.js","js/ui/paleta.js","js/ui/sistemas.js","js/ui/tema.js","js/ui/ventanas.js","js/util.js","logo-firztnet.svg","manifest.webmanifest"];
 const CAJA = 'mesa-' + VERSION;
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CAJA).then((c) => c.addAll(ARCHIVOS.map((f) => new Request(f, { cache: 'reload' }))))));

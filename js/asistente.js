@@ -18,7 +18,7 @@ export function responder(texto) {
     if (salud.sinRed) return { html: 'Este dispositivo no tiene conexión, así que ahora no puedo comprobarlo.' };
     if (!Object.keys(salud.porId).length) return { html: 'Estoy comprobando los sistemas…' };
     const ms = Math.max(...SISTEMAS.map((s) => salud.porId[s.id]?.ms || 0));
-    return { html: mal.length ? `${b(mal.map((s) => s.nombre).join(', '))} no responde ahora mismo. El resto, en línea.` : `Todo en línea: ${b(`${SISTEMAS.length} sistemas y ${WEBS.length} webs`)}. El más lento tarda ${ms} ms.` };
+    return { html: mal.length ? `${b(mal.map((s) => s.nombre).join(', '))} ${mal.length === 1 ? 'falla' : 'fallan'} ahora mismo. El resto responde.` : `Responden ${b(`${SISTEMAS.length} sistemas y ${WEBS.length} webs`)}. El más lento tarda ${ms} ms.` };
   }
   if (/(cambi|novedad|nuevo|pasado)/.test(q)) { const at = lista.filter((t) => t.d < 0).length; return { html: novedades().map(([, x, y]) => `${b(x)}. ${esc(y)}`).join('<br>') + `<br>Tienes ${b(plural(lista.length, 'tarea'))}${at ? `, ${at} con retraso` : ''}.` }; }
   if (/(rapid|corto|minuto|hueco)/.test(q)) { const r = lista.filter((t) => t.minutos <= 15).slice(0, 3); return { html: r.length ? `Lo que se cierra en un rato: ${r.map((t) => `${b(t.titulo)} (${t.minutos} min)`).join(', ')}.` : 'No tienes nada de menos de 15 minutos. Buen momento para lo largo.' }; }
@@ -26,7 +26,7 @@ export function responder(texto) {
   if (/(hago|hoy|plan|empiezo|prioridad|toca|primero)/.test(q)) {
     const p = plan(); if (!p.pasos.length) return { html: 'Bandeja a cero. Hoy puedes dedicarte a <b>algo nuevo</b> o adelantar trabajo.' };
     const [x, ...r] = p.pasos.map((y) => y.tarea);
-    return { html: `${mal.length ? `Antes de nada, ${b(mal.map((s) => s.nombre).join(', '))} no responde. ` : ''}Empieza por ${b(x.titulo)}${x.motivos.length ? ` (${esc(x.motivos.join(', '))})` : ''}.${r.length ? ` Después, ${new Intl.ListFormat('es').format(r.map((t) => b(t.titulo)))}.` : ''}` };
+    return { html: `${mal.length ? `Antes de nada, ${b(mal.map((s) => s.nombre).join(', '))} ${mal.length === 1 ? 'falla' : 'fallan'}. ` : ''}Empieza por ${b(x.titulo)}${x.motivos.length ? ` (${esc(x.motivos.join(', '))})` : ''}.${r.length ? ` Después, ${new Intl.ListFormat('es').format(r.map((t) => b(t.titulo)))}.` : ''}` };
   }
   return { html: 'Esa no la sé contestar. Prueba con «¿qué hago hoy?», «¿va todo bien?», «¿qué ha cambiado?» o «¿qué es lo más rápido?».' };
 }

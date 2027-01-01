@@ -1,14 +1,13 @@
 // Comprobar sistemas desde el navegador, mientras no haya servicio.
-// Dos niveles honestos: «verificado» (se ha leído la respuesta de salud) y «contesta»
-// (el servidor responde, pero el navegador no deja leer qué dice).
+// Dos niveles: «verificado» (se ha leído la respuesta) y sin verificar (el servidor
+// contesta, pero el navegador no deja leer qué dice). Cómo se cuenta: textos-estado.js.
 import { TODOS } from './catalogo.js';
 import { dias, salud, ajustes, ajustar, guardarDias, emitir } from './estado.js';
 import { conectada, sincronizar, sincro } from './sincro.js';
 import { respuestaSana } from './sano.js';
 import { dia } from './util.js';
 
-export const LENTO = 1200, RAPIDO = 600;
-export const ritmo = (m) => !m ? 'nada' : !m.ok ? 'mal' : m.dudoso || m.ms > LENTO ? 'aviso' : 'bien';
+export { LENTO, ritmo } from './textos-estado.js';
 
 async function medir(s) {
   const t0 = performance.now(), ms = () => Math.round(performance.now() - t0);

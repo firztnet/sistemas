@@ -1,4 +1,4 @@
-import { $, $$, pintar, lista, tuerca, icono, avisar, calma, HEXAGONO } from './dom.js';
+import { $, $$, pintar, lista, tuerca, icono, avisar, calma } from './dom.js';
 import { esc, cuando, duracion, plural } from '../util.js';
 import { abiertas, hecha, aManana, borrar, ajustes, ajustar } from '../estado.js';
 import { GRUPOS, FILTRO_VACIO, TRAMOS, filtrar } from '../prioridad.js';
@@ -33,10 +33,12 @@ export function pintarBandeja() {
   n.hidden = !hoy; n.textContent = hoy; n.setAttribute('aria-label', plural(hoy, 'tarea') + ' para hoy');
   pintar($('#bandejaSub'), activos() ? `${ver.length} de ${todas.length}` : todas.length ? `${plural(todas.length, 'tarea')} · ${duracion(todas.reduce((a, t) => a + t.minutos, 0))}` : '');
   $('#bFiltros').lastChild.textContent = activos() ? `Filtrar · ${activos()}` : 'Filtrar';
+  // Con muchas tareas la bandeja ocupa todo el ancho; así nunca queda un hueco al lado
+  $('.segunda').classList.toggle('larga', todas.length > 3);
   const cont = $('#grupos');
   if (!ver.length) {
     pintar(cont, activos() && todas.length ? '<div class="vacio"><b>Nada con esos filtros</b><p>Quita alguno para ver el resto de la bandeja.</p></div>'
-      : `<div class="vacio"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${HEXAGONO}" stroke="var(--oro-v)" stroke-width="2"/><path d="m15 22.5 5 5 9.5-10.5" stroke="var(--oro-v)" stroke-width="2.6"/></svg><b>Bandeja a cero</b><p>Día ganado. Lo siguiente que se te ocurra, con la tecla N.</p></div>`);
+      : '<div class="vacio nada"><p>No hay tareas apuntadas.<span class="solo-teclado">Para añadir una, pulsa <kbd>N</kbd></span></p></div>');
     elegida = null; return;
   }
   const grupos = GRUPOS.map(([id, nombre, sub]) => ({ id, nombre, sub, t: ver.filter((x) => x.grupo === id) })).filter((g) => g.t.length);

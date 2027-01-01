@@ -11,7 +11,7 @@ Navegador ── memoria ── IndexedDB (siempre, aunque no haya red)
                 cada 5 min │ lee la dirección de salud de cada sistema
 ```
 
-- **Sin servicio:** todo funciona en un navegador. Los sistemas se miran desde la página; donde el navegador no deja leer la respuesta se dice «Contesta», no «Funciona».
+- **Sin servicio:** todo funciona en un navegador. Los sistemas se miran desde la página; donde el navegador no deja leer la respuesta se dice «Responde, sin confirmar», no «Confirma que va bien» (`js/textos-estado.js`).
 - **Con servicio:** mismas tareas en todos los aparatos y vigilancia real aunque la mesa esté cerrada.
 - **Conflictos:** gana el cambio más reciente de cada tarea. Lo borrado se marca, no se elimina, y se puede recuperar 30 días desde «Ver lo hecho».
 - **Acceso:** una llave de 256 bits. El servicio guarda solo su huella; cada aparato recibe una sesión propia que se puede cerrar desde Ajustes.

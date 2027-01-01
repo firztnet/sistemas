@@ -20,6 +20,10 @@ export function semana(registros, hoy = dia()) {
   };
 }
 
+/** Con menos días que estos, un porcentaje engaña: se dice «Reuniendo datos». */
+export const DIAS_MINIMOS = 7;
+export const faltanDatos = (d) => d.diasConDatos < DIAS_MINIMOS;
+
 /** dias: Map «sistema|dia» → { ok, total, sumaMs } */
 export function disponibilidad(dias, ids, n = 30, hoy = dia()) {
   let ok = 0, total = 0, con = 0;
